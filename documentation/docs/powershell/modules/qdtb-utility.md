@@ -57,11 +57,11 @@ The most developed function here. Finds git repositories under a root at a
 configurable depth, runs `git fetch` and `git status --short` on each, and
 prints a colour-coded summary table.
 
-| Parameter | Meaning |
-|---|---|
-| `-Path` | Root to scan. Defaults to the current directory |
-| `-Depth` | `1` root only, `2` root and children, `3` also grandchildren |
-| `-FetchTimeout` | Seconds to wait on each `git fetch` |
+| Parameter       | Meaning                                                      |
+| --------------- | ------------------------------------------------------------ |
+| `-Path`         | Root to scan. Defaults to the current directory              |
+| `-Depth`        | `1` root only, `2` root and children, `3` also grandchildren |
+| `-FetchTimeout` | Seconds to wait on each `git fetch`                          |
 
 The fetch is wrapped in `Start-Job` with a timeout, which is what keeps one
 unreachable remote from stalling a scan of thirty repositories.
@@ -90,7 +90,7 @@ a chain of `-replace` operations that mostly replace things with themselves —
 `'github.com', 'github.com'` and `':', ':'`. The net effect is stripping
 `.git`, and the rest is inert.
 
-For a fork, `upstream` is a *different* repository from `origin`, so deriving
+For a fork, `upstream` is a _different_ repository from `origin`, so deriving
 one from the other cannot generally work. `git remote add upstream <url>` by
 hand, once per clone, is what this is standing in for.
 :::
@@ -167,15 +167,15 @@ be upgraded.
 Not exported. Listed because the module loads them and because two are
 unfinished:
 
-| Function | File | State |
-|---|---|---|
-| `Remove-File` | `fs.ps1` | Deletes files matching a pattern, after a configurable countdown |
-| `Get-StorageAnalysis` | `fs.ps1` | Directory size in GB plus the ten largest files |
-| `Compare-Directory` | `fs.ps1` | Compares two directories |
-| `Edit-ContentAndFileName` | `fs.ps1` | **Broken.** Its own synopsis opens with "WARNING: Don't use this, it is currently broken by overwriting files with the wrong name." |
-| `Convert-WebpToPng` | `med.ps1` | Converts `.webp` to `.png`; defaults to `/home/nwb/Downloads` |
-| `Edit-LinuxMintIconCopyQ` | `med.ps1` | Resizes an icon into `/usr/share/icons/hicolor`; the input path is hard-coded |
-| `Save-Sample` | `template.ps1` | Writes a sample file |
+| Function                  | File           | State                                                                                                                               |
+| ------------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Remove-File`             | `fs.ps1`       | Deletes files matching a pattern, after a configurable countdown                                                                    |
+| `Get-StorageAnalysis`     | `fs.ps1`       | Directory size in GB plus the ten largest files                                                                                     |
+| `Compare-Directory`       | `fs.ps1`       | Compares two directories                                                                                                            |
+| `Edit-ContentAndFileName` | `fs.ps1`       | **Broken.** Its own synopsis opens with "WARNING: Don't use this, it is currently broken by overwriting files with the wrong name." |
+| `Convert-WebpToPng`       | `med.ps1`      | Converts `.webp` to `.png`; defaults to `/home/nwb/Downloads`                                                                       |
+| `Edit-LinuxMintIconCopyQ` | `med.ps1`      | Resizes an icon into `/usr/share/icons/hicolor`; the input path is hard-coded                                                       |
+| `Save-Sample`             | `template.ps1` | Writes a sample file                                                                                                                |
 
 ## Tests
 

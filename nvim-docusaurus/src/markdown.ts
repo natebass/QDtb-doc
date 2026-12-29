@@ -17,10 +17,7 @@ import type { LuaFunction, LuaModule, ReferenceDir } from "./types.js";
  * them from the output.
  */
 function escapeText(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 /** As `escapeText`, plus the pipe that would end a table cell early. */
@@ -83,10 +80,7 @@ function isDocumented(fn: LuaFunction): boolean {
   return !fn.isLocal || fn.summary.length > 0;
 }
 
-export function renderModulePage(
-  mod: LuaModule,
-  sourceBaseUrl: string,
-): string {
+export function renderModulePage(mod: LuaModule, sourceBaseUrl: string): string {
   const lines: string[] = [];
   const sourceUrl = `${sourceBaseUrl}/${mod.relativePath.split("\\").join("/")}`;
   const functions = mod.functions.filter(isDocumented);
@@ -139,9 +133,7 @@ export function renderModulePage(
   }
   lines.push(`| File | [${code(mod.relativePath)}](${sourceUrl}) |`);
   lines.push(`| Lines | ${mod.lineCount} |`);
-  lines.push(
-    `| Documented functions | ${functions.length === 0 ? "none" : functions.length} |`,
-  );
+  lines.push(`| Documented functions | ${functions.length === 0 ? "none" : functions.length} |`);
   lines.push("");
 
   if (functions.length > 0) {
@@ -197,9 +189,7 @@ function renderFunction(fn: LuaFunction, sourceUrl: string): string[] {
     lines.push("");
     for (const returned of fn.returns) {
       const name = returned.name ? ` ${code(returned.name)}` : "";
-      const description = returned.description
-        ? ` — ${escapeText(returned.description)}`
-        : "";
+      const description = returned.description ? ` — ${escapeText(returned.description)}` : "";
       lines.push(`- ${returned.type ? code(returned.type) : "value"}${name}${description}`);
     }
     lines.push("");
@@ -232,10 +222,7 @@ export function renderCategory(dir: ReferenceDir): string {
  * The reference's front page: what is in the configuration, and which parts of
  * it still have nothing written about them.
  */
-export function renderIndexPage(
-  modules: LuaModule[],
-  referenceDir: string,
-): string {
+export function renderIndexPage(modules: LuaModule[], referenceDir: string): string {
   const lines: string[] = [];
   const documented = modules.filter((mod) => mod.documented).length;
 
@@ -266,16 +253,12 @@ export function renderIndexPage(
 
   const byTopLevel = new Map<string, LuaModule[]>();
   for (const mod of modules) {
-    const top = mod.docPath.includes("/")
-      ? mod.docPath.slice(0, mod.docPath.indexOf("/"))
-      : ".";
+    const top = mod.docPath.includes("/") ? mod.docPath.slice(0, mod.docPath.indexOf("/")) : ".";
     if (!byTopLevel.has(top)) byTopLevel.set(top, []);
     byTopLevel.get(top)!.push(mod);
   }
 
-  for (const [top, group] of [...byTopLevel.entries()].sort(([a], [b]) =>
-    a.localeCompare(b),
-  )) {
+  for (const [top, group] of [...byTopLevel.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     lines.push(`## ${top === "." ? "Entry point" : code(`${top}/`)}`);
     lines.push("");
     lines.push("| File | Summary |");
@@ -302,9 +285,7 @@ export function renderIndexPage(
     );
     lines.push("");
     for (const mod of undocumented) {
-      lines.push(
-        `- [${code(mod.relativePath)}](${docsUrl(referenceDir, mod.docPath)})`,
-      );
+      lines.push(`- [${code(mod.relativePath)}](${docsUrl(referenceDir, mod.docPath)})`);
     }
     lines.push("");
   }

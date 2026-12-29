@@ -9,11 +9,11 @@ sidebar_position: 2
 
 ## Prerequisites
 
-| Tool | Version | Why |
-|---|---|---|
-| **Node.js** | **≥ 26** | Declared in `engines` on both packages. The plugin uses `node:util`'s `styleText` and `fs.Dirent`-based recursion |
-| **pnpm** | **12.5.1** | `devEngines.packageManager` in the root `package.json`, with `onFail: "download"` |
-| git | any | |
+| Tool        | Version    | Why                                                                                                               |
+| ----------- | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Node.js** | **≥ 26**   | Declared in `engines` on both packages. The plugin uses `node:util`'s `styleText` and `fs.Dirent`-based recursion |
+| **pnpm**    | **12.5.1** | `devEngines.packageManager` in the root `package.json`, with `onFail: "download"`                                 |
+| git         | any        |                                                                                                                   |
 
 Both are declared with `devEngines`, so a mismatched pnpm downloads the right
 one rather than failing:
@@ -56,19 +56,19 @@ flag already set, so it does not steal a browser window.
 All of these run from the repository root and are forwarded to the right
 workspace package.
 
-| Command | What it does |
-|---|---|
-| `pnpm start` | Dev server with hot reload |
-| `pnpm build` | Production build into `documentation/build` |
-| `pnpm serve` | Serve the built site, to check it as it will ship |
-| `pnpm clear` | Delete `.docusaurus` and `build` |
-| `pnpm typecheck` | `tsc` across **both** packages (`pnpm -r`). Currently fails — [see below](#pnpm-typecheck-fails) |
-| `pnpm build-plugin` | Compile `nvim-docusaurus` once |
-| `pnpm watch-plugin` | Compile it on change |
-| `pnpm swizzle` | Eject a theme component |
-| `pnpm deploy` | Push to `gh-pages` by hand — not what CI uses |
-| `pnpm write-translations` | i18n scaffolding |
-| `pnpm write-heading-ids` | Write explicit `{#id}` anchors into headings |
+| Command                   | What it does                                                                                     |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm start`              | Dev server with hot reload                                                                       |
+| `pnpm build`              | Production build into `documentation/build`                                                      |
+| `pnpm serve`              | Serve the built site, to check it as it will ship                                                |
+| `pnpm clear`              | Delete `.docusaurus` and `build`                                                                 |
+| `pnpm typecheck`          | `tsc` across **both** packages (`pnpm -r`). Currently fails — [see below](#pnpm-typecheck-fails) |
+| `pnpm build-plugin`       | Compile `nvim-docusaurus` once                                                                   |
+| `pnpm watch-plugin`       | Compile it on change                                                                             |
+| `pnpm swizzle`            | Eject a theme component                                                                          |
+| `pnpm deploy`             | Push to `gh-pages` by hand — not what CI uses                                                    |
+| `pnpm write-translations` | i18n scaffolding                                                                                 |
+| `pnpm write-heading-ids`  | Write explicit `{#id}` anchors into headings                                                     |
 
 ### Working on the plugin
 
@@ -81,7 +81,7 @@ pnpm start          # terminal two
 
 Editing `nvim-docusaurus/src/**` recompiles, but Docusaurus does not reload a
 plugin module — restart `pnpm start` to pick up the change. Editing a `.lua`
-file under `QDtb/` *does* trigger a regeneration, because the plugin declares
+file under `QDtb/` _does_ trigger a regeneration, because the plugin declares
 it:
 
 ```ts
@@ -125,7 +125,7 @@ the build rather than shipping a 404. Two consequences:
   has one fewer segment than its file path, so `./sibling` from
   `docs/x/index.md` resolves to `/docs/sibling`.
 - **Watch the category-index convention.** A doc named `index`, or named after
-  the folder containing it, *is* that folder's page. So
+  the folder containing it, _is_ that folder's page. So
   `reference/lua/plugins/fold_this/fold_this.md` is served at
   `…/fold_this`, and linking to the path the filename suggests is a broken
   link.
@@ -159,14 +159,14 @@ spans. Where a heading like that is a link target, give it an explicit id:
 
 ## When the build fails
 
-| Symptom | Cause |
-|---|---|
-| `Cannot find module 'nvim-docusaurus'` | `pnpm build-plugin` has not run |
-| `No docs found in …` | The generated tree was read mid-write. Every file operation in the plugin's `loadContent` is synchronous on purpose — see [nvim-docusaurus](/docs/docusaurus/nvim-docusaurus#why-it-is-all-synchronous) |
-| `Docusaurus found broken links` | A link to a page that does not exist. The message lists both ends |
-| `:::note` appearing as text | Space-separated admonition title |
-| Stale content after editing the plugin | Restart `pnpm start`; a recompiled plugin is not hot-reloaded |
-| Anything odd after a dependency change | `pnpm clear` |
+| Symptom                                | Cause                                                                                                                                                                                                   |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Cannot find module 'nvim-docusaurus'` | `pnpm build-plugin` has not run                                                                                                                                                                         |
+| `No docs found in …`                   | The generated tree was read mid-write. Every file operation in the plugin's `loadContent` is synchronous on purpose — see [nvim-docusaurus](/docs/docusaurus/nvim-docusaurus#why-it-is-all-synchronous) |
+| `Docusaurus found broken links`        | A link to a page that does not exist. The message lists both ends                                                                                                                                       |
+| `:::note` appearing as text            | Space-separated admonition title                                                                                                                                                                        |
+| Stale content after editing the plugin | Restart `pnpm start`; a recompiled plugin is not hot-reloaded                                                                                                                                           |
+| Anything odd after a dependency change | `pnpm clear`                                                                                                                                                                                            |
 
 ## `pnpm typecheck` fails {#pnpm-typecheck-fails}
 

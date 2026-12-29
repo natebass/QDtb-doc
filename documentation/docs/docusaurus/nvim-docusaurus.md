@@ -67,7 +67,7 @@ fs.mkdirSync(outputBase, { recursive: true });
 That boundary is the whole design, and it is a correction. An earlier version
 wrote into `docs/config`, `docs/plugins`, `docs/colors` and `docs/other`
 alongside hand-written pages, with a check meant to protect anything manual —
-but it cleared those directories *first*, so a hand-written page was deleted
+but it cleared those directories _first_, so a hand-written page was deleted
 before the check that was meant to save it ever ran.
 
 Prose about the configuration now lives outside `docs/reference/`, and nothing
@@ -130,7 +130,7 @@ pipe.
 ### Link paths
 
 Docusaurus applies a category-index convention: a doc named `index`, or named
-after the folder containing it, *is* that folder's page. So
+after the folder containing it, _is_ that folder's page. So
 `reference/lua/plugins/fold_this/fold_this.md` is served at
 `/docs/reference/lua/plugins/fold_this`, and a link built from the file path
 is a 404 that `onBrokenLinks: "throw"` catches. `docsUrl()` applies the same
@@ -138,12 +138,12 @@ rule.
 
 ## What is skipped
 
-| Skipped | Why |
-|---|---|
-| `doc/` | Vim's generated help |
-| `parser/` | Compiled tree-sitter objects |
-| `colors/domscheme-main/` | A vendored terminal-palette drop |
-| `node_modules/`, `.git/`, `.vscode/`, dotfolders | |
+| Skipped                                          | Why                              |
+| ------------------------------------------------ | -------------------------------- |
+| `doc/`                                           | Vim's generated help             |
+| `parser/`                                        | Compiled tree-sitter objects     |
+| `colors/domscheme-main/`                         | A vendored terminal-palette drop |
+| `node_modules/`, `.git/`, `.vscode/`, dotfolders |                                  |
 
 ## Why it is all synchronous
 
@@ -186,10 +186,10 @@ shrinks when someone writes a header, and it is the same list the
 
 Three, all with defaults, and none currently passed:
 
-| Option | Default |
-|---|---|
-| `QDtbPath` | `<siteDir>/../QDtb` |
-| `outputDir` | `"reference"` |
+| Option          | Default                                        |
+| --------------- | ---------------------------------------------- |
+| `QDtbPath`      | `<siteDir>/../QDtb`                            |
+| `outputDir`     | `"reference"`                                  |
 | `sourceBaseUrl` | `https://github.com/natebass/QDtb/blob/master` |
 
 To override one, replace the string form with a tuple:

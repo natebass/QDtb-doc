@@ -16,13 +16,13 @@ the JetBrains side of the configuration, and it is
 [IdeaVim](https://plugins.jetbrains.com/plugin/164-ideavim) — the Vim
 emulation plugin — rather than IDE settings.
 
-| File | What it is |
-|---|---|
+| File            | What it is                          |
+| --------------- | ----------------------------------- |
 | `ideavimrc.txt` | The entry point. Two `source` lines |
-| `base.txt` | Mappings shared by every platform |
-| `unix.txt` | Linux and macOS |
-| `windows.txt` | Windows |
-| `settings.jar` | An exported IDE settings bundle |
+| `base.txt`      | Mappings shared by every platform   |
+| `unix.txt`      | Linux and macOS                     |
+| `windows.txt`   | Windows                             |
+| `settings.jar`  | An exported IDE settings bundle     |
 
 `ideavimrc.txt` sources `base.txt` and then the platform file:
 

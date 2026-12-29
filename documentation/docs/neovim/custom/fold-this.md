@@ -10,11 +10,11 @@ sidebar_position: 10
 Three files under
 [`lua/plugins/fold_this/`](/docs/reference/lua/plugins/fold_this):
 
-| File | Job |
-|---|---|
-| `init.lua` | One `setup()` that routes options to the other two |
-| `fold_this.lua` | Fold method, fold text, and the per-window autocommand |
-| `fold_navigation.lua` | Jumping to the next or previous **closed** fold |
+| File                  | Job                                                    |
+| --------------------- | ------------------------------------------------------ |
+| `init.lua`            | One `setup()` that routes options to the other two     |
+| `fold_this.lua`       | Fold method, fold text, and the per-window autocommand |
+| `fold_navigation.lua` | Jumping to the next or previous **closed** fold        |
 
 ## The problem it solves
 
@@ -46,15 +46,15 @@ require("plugins.fold_this").setup({
 })
 ```
 
-| Option | Default | Effect |
-|---|---|---|
-| `core.default_level` | `99` | Written to `'foldlevelstart'`, so files open with folds open |
-| `core.enable_keymap` | `true` | Buffer-local `<Tab>` → `za` |
-| `core.pattern` | `"*"` | Which buffers the `BufWinEnter` autocommand applies to |
-| `navigation.enable_keymaps` | `true` | Install `zj` / `zk` |
-| `navigation.next_key` | `"zj"` | Next closed fold |
-| `navigation.prev_key` | `"zk"` | Previous closed fold |
-| `navigation.center_on_jump` | `true` | `zz` after landing |
+| Option                      | Default | Effect                                                       |
+| --------------------------- | ------- | ------------------------------------------------------------ |
+| `core.default_level`        | `99`    | Written to `'foldlevelstart'`, so files open with folds open |
+| `core.enable_keymap`        | `true`  | Buffer-local `<Tab>` → `za`                                  |
+| `core.pattern`              | `"*"`   | Which buffers the `BufWinEnter` autocommand applies to       |
+| `navigation.enable_keymaps` | `true`  | Install `zj` / `zk`                                          |
+| `navigation.next_key`       | `"zj"`  | Next closed fold                                             |
+| `navigation.prev_key`       | `"zk"`  | Previous closed fold                                         |
+| `navigation.center_on_jump` | `true`  | `zz` after landing                                           |
 
 `init.lua` calls each sub-module's `setup` only `if type(...) == "function"`.
 Both define one, so both run.
@@ -125,8 +125,8 @@ sets. Harmless, but it means fold appearance has two owners.
 
 ## Navigating to closed folds
 
-`zj` and `zk` are Vim's own motions, and they move to the *start of the next
-fold* — open or closed. `M.next_closed_fold(dir)` wraps them into "move to the
+`zj` and `zk` are Vim's own motions, and they move to the _start of the next
+fold_ — open or closed. `M.next_closed_fold(dir)` wraps them into "move to the
 next fold that is actually folded":
 
 ```lua
@@ -153,13 +153,13 @@ to the next one rather than reporting the fold you are already in.
 
 ## Keymaps
 
-| Key | Action |
-|---|---|
-| `<Tab>` | Toggle the fold under the cursor (`za`), buffer-local |
-| `zj` / `zk` | Next / previous **closed** fold, centred |
-| `zq` | Switch this window to marker folding |
-| `zQ` | Switch to marker folding and close everything |
-| `zY` | Forget the marker choice, go back to tree-sitter or indent |
+| Key         | Action                                                     |
+| ----------- | ---------------------------------------------------------- |
+| `<Tab>`     | Toggle the fold under the cursor (`za`), buffer-local      |
+| `zj` / `zk` | Next / previous **closed** fold, centred                   |
+| `zq`        | Switch this window to marker folding                       |
+| `zQ`        | Switch to marker folding and close everything              |
+| `zY`        | Forget the marker choice, go back to tree-sitter or indent |
 
 :::warning[`<Tab>` and `<C-i>`]
 A terminal sends the same byte for `<Tab>` and `<C-i>`, so mapping `<Tab>` to
@@ -174,12 +174,12 @@ problem does not arise.
 
 Also relevant, from `after/plugin/keymaps.lua`:
 
-| Key | Action |
-|---|---|
-| `f` | `z` — the whole fold prefix moved to the home row |
-| `ff` / `fj` / `fk` | `zz` / `zt` / `zb` — centre, top, bottom |
-| `ft` | `zf` — create a fold |
-| `[f` / `]f` | `[z` / `]z` — start / end of the current open fold |
-| `G` | `GzR` — jump to the end of the file and open every fold |
-| `gg` | `ggzM` — jump to the top and close every fold |
-| `M` | `zM{zozz` — close all, reopen the current paragraph's fold, centre |
+| Key                | Action                                                             |
+| ------------------ | ------------------------------------------------------------------ |
+| `f`                | `z` — the whole fold prefix moved to the home row                  |
+| `ff` / `fj` / `fk` | `zz` / `zt` / `zb` — centre, top, bottom                           |
+| `ft`               | `zf` — create a fold                                               |
+| `[f` / `]f`        | `[z` / `]z` — start / end of the current open fold                 |
+| `G`                | `GzR` — jump to the end of the file and open every fold            |
+| `gg`               | `ggzM` — jump to the top and close every fold                      |
+| `M`                | `zM{zozz` — close all, reopen the current paragraph's fold, centre |

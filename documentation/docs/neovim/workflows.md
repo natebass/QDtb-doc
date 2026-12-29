@@ -43,24 +43,24 @@ path.
 Four ways to look. They differ in how you type the pattern and where the
 results go.
 
-| Keys | Tool | Best for |
-|---|---|---|
-| `<leader>L` | `MiniPick.builtin.grep_live()` | Typing the pattern and watching results update as you type |
-| `<leader>e` | `MiniPick.builtin.grep()` | Searching once for a fixed pattern, then **fuzzy-filtering the results** (for example by typing part of a file name) |
-| `<leader>y` | `Telescope live_grep` | The same as `<leader>L`, in Telescope's layout with its preview pane |
-| `:grep oldName` | Neovim + `grepprg` | Skipping the picker and putting results **straight into the quickfix list** |
+| Keys            | Tool                           | Best for                                                                                                             |
+| --------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| `<leader>L`     | `MiniPick.builtin.grep_live()` | Typing the pattern and watching results update as you type                                                           |
+| `<leader>e`     | `MiniPick.builtin.grep()`      | Searching once for a fixed pattern, then **fuzzy-filtering the results** (for example by typing part of a file name) |
+| `<leader>y`     | `Telescope live_grep`          | The same as `<leader>L`, in Telescope's layout with its preview pane                                                 |
+| `:grep oldName` | Neovim + `grepprg`             | Skipping the picker and putting results **straight into the quickfix list**                                          |
 
 Inside the mini.pick pickers:
 
-| Key | Action |
-|---|---|
-| `<C-n>` / `<C-p>` | Next / previous result |
-| `<Tab>` | Toggle the preview of the current result |
-| `<CR>` | Open the result |
-| `<C-CR>` | Open it in a vertical split (changed from the default `<C-v>` in [`mini.lua`](/docs/reference/after/plugin/mini)) |
-| `<C-o>` | *Live grep only:* limit the search to a glob, such as `*.ts` or `src/**` |
-| `<C-e>` | *Live grep only:* switch between regex and plain-text matching |
-| `<Esc>` | Close |
+| Key               | Action                                                                                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `<C-n>` / `<C-p>` | Next / previous result                                                                                            |
+| `<Tab>`           | Toggle the preview of the current result                                                                          |
+| `<CR>`            | Open the result                                                                                                   |
+| `<C-CR>`          | Open it in a vertical split (changed from the default `<C-v>` in [`mini.lua`](/docs/reference/after/plugin/mini)) |
+| `<C-o>`           | _Live grep only:_ limit the search to a glob, such as `*.ts` or `src/**`                                          |
+| `<C-e>`           | _Live grep only:_ switch between regex and plain-text matching                                                    |
+| `<Esc>`           | Close                                                                                                             |
 
 In Telescope, `<C-n>` / `<C-p>` move through results and `<CR>` opens one.
 Telescope's insert-mode `<Esc>` is remapped to close the picker straight away,
@@ -95,10 +95,10 @@ case-sensitive** unless you add `-i` or `-S`.
 
 `:grep` has already done this. From a picker:
 
-| Picker | All results | Only some |
-|---|---|---|
-| mini.pick | `<C-a>` to mark all, then `<M-CR>` | `<C-x>` on each one you want, then `<M-CR>` |
-| Telescope | `<C-q>` (also opens the quickfix window) | `<Tab>` on each one, then `<M-q>` |
+| Picker    | All results                              | Only some                                   |
+| --------- | ---------------------------------------- | ------------------------------------------- |
+| mini.pick | `<C-a>` to mark all, then `<M-CR>`       | `<C-x>` on each one you want, then `<M-CR>` |
+| Telescope | `<C-q>` (also opens the quickfix window) | `<Tab>` on each one, then `<M-q>`           |
 
 In mini.pick, `<M-CR>` sends only **marked** items. If nothing is marked, it
 does nothing, so press `<C-a>` first.
@@ -126,12 +126,12 @@ match:
 
 At each match, Neovim highlights it and asks `replace with newName (y/n/a/q/l/^E/^Y)?`:
 
-| Answer | Meaning |
-|---|---|
-| `y` / `n` | Replace this one / skip it |
-| `a` | Replace this one and every remaining match **in the current entry** |
-| `l` | Replace this one, then move on to the next entry |
-| `q` / `<Esc>` | Stop. Nothing else is touched, including the remaining entries |
+| Answer        | Meaning                                                             |
+| ------------- | ------------------------------------------------------------------- |
+| `y` / `n`     | Replace this one / skip it                                          |
+| `a`           | Replace this one and every remaining match **in the current entry** |
+| `l`           | Replace this one, then move on to the next entry                    |
+| `q` / `<Esc>` | Stop. Nothing else is touched, including the remaining entries      |
 
 What the flags do: `g` replaces every match on the line, not only the first.
 `c` asks for confirmation. `e` stops an error appearing when a line has no
@@ -173,10 +173,10 @@ or work file by file instead of entry by entry:
 :cfdo %s/oldName/newName/ge | update
 ```
 
-| Command | Runs on | Use it when |
-|---|---|---|
-| `:cdo` | each **entry** in the list (a line) | you trimmed the list and want *only* those lines changed |
-| `:cfdo` | each **file** in the list, once | you want every match in those files changed, including any you filtered out of the list. It is also faster across hundreds of matches |
+| Command | Runs on                             | Use it when                                                                                                                           |
+| ------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `:cdo`  | each **entry** in the list (a line) | you trimmed the list and want _only_ those lines changed                                                                              |
+| `:cfdo` | each **file** in the list, once     | you want every match in those files changed, including any you filtered out of the list. It is also faster across hundreds of matches |
 
 **Check and undo.** [`mini.diff`](/docs/neovim/plugins) marks changed lines
 with `~` in the sign column, and `:Git diff` (from `mini.git`) shows the whole
@@ -218,13 +218,13 @@ this configuration starts linewise Visual, `A` starts characterwise) and press
 ripgrep's syntax, while the replace step uses Vim's. A pattern that works in
 one may not work in the other:
 
-| Want | ripgrep / pickers | `:s` |
-|---|---|---|
-| Whole word | `-w oldName` or `\boldName\b` | `\<oldName\>` |
-| Literal text, no regex | `-F` or `<C-e>` in live grep | `\VoldName` |
-| Alternatives | `foo\|bar` → `foo|bar` | `foo\|bar` |
-| Grouping | `(foo)` | `\(foo\)`, or `\v(foo)` |
-| Case-insensitive | `-i` | `\c` anywhere in the pattern |
+| Want                   | ripgrep / pickers             | `:s`                         |
+| ---------------------- | ----------------------------- | ---------------------------- |
+| Whole word             | `-w oldName` or `\boldName\b` | `\<oldName\>`                |
+| Literal text, no regex | `-F` or `<C-e>` in live grep  | `\VoldName`                  |
+| Alternatives           | `foo\|bar` → `foo             | bar`                         | `foo\|bar` |
+| Grouping               | `(foo)`                       | `\(foo\)`, or `\v(foo)`      |
+| Case-insensitive       | `-i`                          | `\c` anywhere in the pattern |
 
 For plain identifiers this never matters. For anything with punctuation, the
 simplest fix is `-F` on the search and `\V` on the replace.

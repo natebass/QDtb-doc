@@ -12,13 +12,13 @@ Five files in
 Fish reads `completions/<cmd>.fish` the first time you press `<Tab>` after
 typing `<cmd>`, so none of them costs anything until it is used.
 
-| File | Lines | Why it is here |
-|---|---|---|
-| `eza.fish` | 139 | eza's own completion is not always packaged |
-| `vercel.fish` | 35 | The Vercel CLI ships no Fish completion |
-| `stylua.fish` | 26 | Same |
-| `pwsh.fish` | 12 | PowerShell's own completion does not cover its CLI flags |
-| `lazynpm.fish` | 5 | Five flags, and none of them documented anywhere convenient |
+| File           | Lines | Why it is here                                              |
+| -------------- | ----- | ----------------------------------------------------------- |
+| `eza.fish`     | 139   | eza's own completion is not always packaged                 |
+| `vercel.fish`  | 35    | The Vercel CLI ships no Fish completion                     |
+| `stylua.fish`  | 26    | Same                                                        |
+| `pwsh.fish`    | 12    | PowerShell's own completion does not cover its CLI flags    |
+| `lazynpm.fish` | 5     | Five flags, and none of them documented anywhere convenient |
 
 All five are for tools this configuration uses elsewhere: `eza` in the
 [`f` function](/docs/fish/functions#f--jump-and-look-around) and four
@@ -30,18 +30,18 @@ site's sibling projects.
 
 Every line is one `complete` call. The flags that matter:
 
-| Flag | Meaning |
-|---|---|
-| `-c <cmd>` | The command being completed |
-| `-s <char>` | A short option, `-x` |
-| `-l <name>` | A long option, `--name` |
-| `-d "text"` | The description shown beside the candidate |
-| `-r` | This option **requires** an argument |
-| `-a "…"` | The candidate arguments for it |
-| `-F` | Complete a filename for the argument |
-| `-x` | Exclusive — offer only these candidates, not files as well |
-| `-n "<condition>"` | Only offer this when the condition is true |
-| `-e` | Erase existing completions for the command |
+| Flag               | Meaning                                                    |
+| ------------------ | ---------------------------------------------------------- |
+| `-c <cmd>`         | The command being completed                                |
+| `-s <char>`        | A short option, `-x`                                       |
+| `-l <name>`        | A long option, `--name`                                    |
+| `-d "text"`        | The description shown beside the candidate                 |
+| `-r`               | This option **requires** an argument                       |
+| `-a "…"`           | The candidate arguments for it                             |
+| `-F`               | Complete a filename for the argument                       |
+| `-x`               | Exclusive — offer only these candidates, not files as well |
+| `-n "<condition>"` | Only offer this when the condition is true                 |
+| `-e`               | Erase existing completions for the command                 |
 
 Candidate lists can carry their own descriptions, separated by a tab:
 
@@ -122,15 +122,15 @@ Twenty-six lines covering every flag of
 The valuable half is the enumerated values, because these are the ones nobody
 remembers:
 
-| Option | Candidates |
-|---|---|
-| `--color` | `always` `ansi` `auto` `never` |
-| `--output-format` | `standard` `summary` `json` |
-| `--call-parentheses` | `Always` `NoSingle` `String` |
-| `--indent-type` | `Tabs` `Spaces` |
-| `--line-endings` | `Unix` `Windows` `WindowsOld` `Auto` |
-| `--quote-style` | `Auto` `ForceSingle` `ForceDouble` |
-| `--syntax` | `All` `Lua51` `Lua52` `Lua53` `Lua54` `Luau` |
+| Option               | Candidates                                   |
+| -------------------- | -------------------------------------------- |
+| `--color`            | `always` `ansi` `auto` `never`               |
+| `--output-format`    | `standard` `summary` `json`                  |
+| `--call-parentheses` | `Always` `NoSingle` `String`                 |
+| `--indent-type`      | `Tabs` `Spaces`                              |
+| `--line-endings`     | `Unix` `Windows` `WindowsOld` `Auto`         |
+| `--quote-style`      | `Auto` `ForceSingle` `ForceDouble`           |
+| `--syntax`           | `All` `Lua51` `Lua52` `Lua53` `Lua54` `Luau` |
 
 Note the capitalisation: stylua's values are case-sensitive and title-cased,
 which is exactly the sort of thing a completion should carry so you do not
@@ -141,20 +141,20 @@ have to.
 Twelve lines for PowerShell's command-line flags — the ones you use when
 launching `pwsh` from Fish rather than from inside PowerShell.
 
-| Option | Note |
-|---|---|
-| `--Login` | Start a login shell |
-| `--NoLogo` | Hide the startup banner |
-| `--NoExit` | Stay after running the startup commands |
-| `--NoProfile` | Skip the profile — the flag [the PowerShell docs](/docs/powershell/xdg-setup) use for every reproducible invocation |
-| `--NonInteractive` | No prompt |
-| `--File` | `-r -F`: takes a filename |
-| `--Command` | `-r`: takes a string |
-| `--EncodedCommand` | `-r`: takes base64 |
-| `--WorkingDirectory` | `-r -a '(__fish_complete_directories)'` |
-| `--ConfigurationName` | `-r` |
-| `--Version` | `-r` |
-| `--Help` | |
+| Option                | Note                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `--Login`             | Start a login shell                                                                                                 |
+| `--NoLogo`            | Hide the startup banner                                                                                             |
+| `--NoExit`            | Stay after running the startup commands                                                                             |
+| `--NoProfile`         | Skip the profile — the flag [the PowerShell docs](/docs/powershell/xdg-setup) use for every reproducible invocation |
+| `--NonInteractive`    | No prompt                                                                                                           |
+| `--File`              | `-r -F`: takes a filename                                                                                           |
+| `--Command`           | `-r`: takes a string                                                                                                |
+| `--EncodedCommand`    | `-r`: takes base64                                                                                                  |
+| `--WorkingDirectory`  | `-r -a '(__fish_complete_directories)'`                                                                             |
+| `--ConfigurationName` | `-r`                                                                                                                |
+| `--Version`           | `-r`                                                                                                                |
+| `--Help`              |                                                                                                                     |
 
 `--WorkingDirectory` is the one that shows the pattern for a custom candidate
 source: `-a '(…)'` runs the command inside and uses its output as the

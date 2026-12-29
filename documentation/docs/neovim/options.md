@@ -203,12 +203,12 @@ stop typing, with no plugin involved.
 
 The sources the popup draws from, in order, with per-source caps:
 
-| Flag | Source | Cap |
-|---|---|---|
-| `o` | omni completion, i.e. the attached language server | — |
-| `.^10` | the current buffer | 10 matches |
-| `w^5` | other visible windows | 5 |
-| `b^5` | other loaded buffers | 5 |
+| Flag   | Source                                             | Cap        |
+| ------ | -------------------------------------------------- | ---------- |
+| `o`    | omni completion, i.e. the attached language server | —          |
+| `.^10` | the current buffer                                 | 10 matches |
+| `w^5`  | other visible windows                              | 5          |
+| `b^5`  | other loaded buffers                               | 5          |
 
 The LSP is first and uncapped; the plain-word sources are capped so they cannot
 push server results off a ten-row popup.
@@ -216,7 +216,7 @@ push server results off a ten-row popup.
 **Relationship.** This is why `after/plugin/lsp.lua` leaves
 `vim.lsp.completion.enable()`'s `autotrigger` **off**. The `o` flag already
 reaches the server through `'autocomplete'`; a second trigger would be
-redundant. The module is still enabled, for what happens *around* the menu:
+redundant. The module is still enabled, for what happens _around_ the menu:
 resolving documentation into the `popup` window, and applying an item's side
 effects on `<C-y>` — snippet expansion, auto-imports, and any command the
 server attaches.
@@ -289,13 +289,13 @@ and `:make`.
 
 The shared-data file: what survives between sessions.
 
-| Item | Meaning |
-|---|---|
-| `!` | save global variables written in ALL CAPS |
-| `'1000` | marks for the last 1000 files |
-| `<50` | at most 50 lines per register |
-| `s10` | skip any register item over 10 KiB |
-| `h` | do not restore `'hlsearch'` on startup |
+| Item                   | Meaning                                        |
+| ---------------------- | ---------------------------------------------- |
+| `!`                    | save global variables written in ALL CAPS      |
+| `'1000`                | marks for the last 1000 files                  |
+| `<50`                  | at most 50 lines per register                  |
+| `s10`                  | skip any register item over 10 KiB             |
+| `h`                    | do not restore `'hlsearch'` on startup         |
 | `r/tmp/`, `r/private/` | never record marks for files under these paths |
 
 The two `r` entries keep temporary files — commit messages, `mktemp` scratch
@@ -327,7 +327,7 @@ with its normal syntax highlighting" rather than a plain-text summary.
 `'foldmethod'` to `expr` with the tree-sitter fold expression (or `indent`
 where there is no parser), and points `'foldtext'` at its own function, which
 renders `󰁂 <first line> (N lines)`. So the global values here are what you get
-in a window `fold_this` has not touched, and what `zY` reverts *away* from.
+in a window `fold_this` has not touched, and what `zY` reverts _away_ from.
 
 `zq` and `zQ` switch the current window back to marker folding and set a
 window-local flag that stops `fold_this` from overriding it again.
@@ -436,13 +436,13 @@ timer.
 
 What a saved session contains.
 
-| Item | Why |
-|---|---|
-| `buffers`, `curdir`, `tabpages`, `winsize` | the layout you actually had |
-| `help` | help windows are restored rather than silently dropped |
-| `globals` | ALL-CAPS globals, which is how plugin state survives |
-| `skiprtp` | do **not** write `'runtimepath'` into the session |
-| `folds` | manual folds and the open/closed state |
+| Item                                       | Why                                                    |
+| ------------------------------------------ | ------------------------------------------------------ |
+| `buffers`, `curdir`, `tabpages`, `winsize` | the layout you actually had                            |
+| `help`                                     | help windows are restored rather than silently dropped |
+| `globals`                                  | ALL-CAPS globals, which is how plugin state survives   |
+| `skiprtp`                                  | do **not** write `'runtimepath'` into the session      |
+| `folds`                                    | manual folds and the open/closed state                 |
 
 `skiprtp` is the important one: a session that records the runtimepath will
 restore a stale one after you move or rename the config directory, which is a
@@ -458,12 +458,12 @@ they are not serialised into the layout.
 
 Appended, not replaced, so Neovim's defaults stay.
 
-| Flag | Silences |
-|---|---|
-| `W` | "written" after every save — noisy with autosave on |
-| `I` | the intro screen, which Startify replaces |
-| `c` | "match 1 of 4" completion messages |
-| `C` | messages while scanning for completions |
+| Flag | Silences                                            |
+| ---- | --------------------------------------------------- |
+| `W`  | "written" after every save — noisy with autosave on |
+| `I`  | the intro screen, which Startify replaces           |
+| `c`  | "match 1 of 4" completion messages                  |
+| `C`  | messages while scanning for completions             |
 
 With `'cmdheight' = 0` these messages would each force the command line open
 for a moment, so trimming them is about layout stability as much as noise.

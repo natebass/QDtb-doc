@@ -10,11 +10,11 @@ Three of the directories under `lua/plugins/` are plugins in their own right —
 they have a `setup()`, options, keymaps and a reason to exist that is not "a
 block of configuration that got long". They are documented here.
 
-| Plugin | What it is | Lines |
-|---|---|---|
-| [fold_this](/docs/neovim/custom/fold-this) | Tree-sitter folding with an indent fallback, a readable fold line, and navigation that lands on closed folds | ~150 |
-| [session_manager](/docs/neovim/custom/session-manager) | A session store on top of vim-startify: save per directory, pick with `mini.pick`, delete and rename in place | ~450 |
-| [code-style](/docs/neovim/custom/code-style) | Tree-sitter highlighting, the lua_ls server, and per-filetype indentation that matches Prettier | ~60 + `after/ftplugin/` |
+| Plugin                                                 | What it is                                                                                                    | Lines                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| [fold_this](/docs/neovim/custom/fold-this)             | Tree-sitter folding with an indent fallback, a readable fold line, and navigation that lands on closed folds  | ~150                    |
+| [session_manager](/docs/neovim/custom/session-manager) | A session store on top of vim-startify: save per directory, pick with `mini.pick`, delete and rename in place | ~450                    |
+| [code-style](/docs/neovim/custom/code-style)           | Tree-sitter highlighting, the lua_ls server, and per-filetype indentation that matches Prettier               | ~60 + `after/ftplugin/` |
 
 `lua/plugins/QDtb/` is a fourth directory, but it is a drawer of small
 utilities rather than a plugin. One of them is worth knowing about.

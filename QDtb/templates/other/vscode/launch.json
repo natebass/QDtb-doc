@@ -38,11 +38,7 @@
     },
     {
       "name": "DevTools",
-      "configurations": [
-        "Launch via NPM",
-        "Launch Microsoft Edge",
-        "Open Edge DevTools"
-      ]
+      "configurations": ["Launch via NPM", "Launch Microsoft Edge", "Open Edge DevTools"]
     }
   ]
 }

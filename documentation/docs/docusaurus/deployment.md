@@ -34,7 +34,7 @@ adds a manual **Run workflow** button, which is how you redeploy without an
 empty commit.
 
 `paths-ignore` is an allowlist by omission: a push touching `README.md` **and**
-anything else still builds. It only skips when *every* changed file matches.
+anything else still builds. It only skips when _every_ changed file matches.
 
 ## Permissions and concurrency
 
@@ -172,13 +172,13 @@ To redeploy the current `master` without changing anything, use the
 
 ## When a deploy fails
 
-| Symptom | Cause |
-|---|---|
-| `Cannot find module 'nvim-docusaurus'` | The `Build plugin` step failed or was skipped |
-| `Docusaurus found broken links` | A link to a page that does not exist. The log lists both ends — it is [strict on purpose](/docs/docusaurus/site#strictness) |
-| Lockfile errors in the install step | `require-lockfile: true` and `pnpm-lock.yaml` is out of date. Run `pnpm install` locally and commit the result |
-| `deploy-pages` permissions error | Pages is not set to deploy from GitHub Actions |
-| The site builds but links 404 | `BASE_URL` — check it ends with a slash and matches the repository name |
+| Symptom                                | Cause                                                                                                                       |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `Cannot find module 'nvim-docusaurus'` | The `Build plugin` step failed or was skipped                                                                               |
+| `Docusaurus found broken links`        | A link to a page that does not exist. The log lists both ends — it is [strict on purpose](/docs/docusaurus/site#strictness) |
+| Lockfile errors in the install step    | `require-lockfile: true` and `pnpm-lock.yaml` is out of date. Run `pnpm install` locally and commit the result              |
+| `deploy-pages` permissions error       | Pages is not set to deploy from GitHub Actions                                                                              |
+| The site builds but links 404          | `BASE_URL` — check it ends with a slash and matches the repository name                                                     |
 
 Reproduce a CI build locally with the same environment:
 

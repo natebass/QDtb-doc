@@ -10,7 +10,7 @@ sidebar_position: 50
 > Dowload podcast episodes via RSS.
 
 One exported function. Parses an RSS XML file you already have on disk and
-downloads the first *n* episodes out of it.
+downloads the first _n_ episodes out of it.
 
 ```powershell
 Import-Module PodcastDownload
@@ -19,11 +19,11 @@ Save-RSSEpisode -RSSFile ./feed.xml -TargetFolder ~/Podcasts -EpisodeNumber 5
 
 ## `Save-RSSEpisode`
 
-| Parameter | Type | Meaning |
-|---|---|---|
-| `-RSSFile` | string | Path to the RSS XML **on disk** |
-| `-TargetFolder` | string | Where the files go; created if missing |
-| `-EpisodeNumber` | int | How many items to take, from the top of the feed |
+| Parameter        | Type   | Meaning                                          |
+| ---------------- | ------ | ------------------------------------------------ |
+| `-RSSFile`       | string | Path to the RSS XML **on disk**                  |
+| `-TargetFolder`  | string | Where the files go; created if missing           |
+| `-EpisodeNumber` | int    | How many items to take, from the top of the feed |
 
 The whole body is six lines:
 

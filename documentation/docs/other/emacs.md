@@ -104,15 +104,15 @@ Three things for running in a terminal:
 
 Seven files, one subject each, all `lexical-binding: t`:
 
-| File | Commands |
-|---|---|
-| `my-editing.el` | `my-duplicate-line`, `my-open-init-file` |
-| `my-project.el` | `my-project-find-config`, `my-project-shell` |
-| `my-treesit.el` | `my-enable-treesit` |
-| `my-commands.el` | `my-command-palette` |
-| `my-dev.el` | `my-dev-server` |
-| `my-git.el` | `my-git-status` |
-| `my-test.el` | `my-test` |
+| File             | Commands                                     |
+| ---------------- | -------------------------------------------- |
+| `my-editing.el`  | `my-duplicate-line`, `my-open-init-file`     |
+| `my-project.el`  | `my-project-find-config`, `my-project-shell` |
+| `my-treesit.el`  | `my-enable-treesit`                          |
+| `my-commands.el` | `my-command-palette`                         |
+| `my-dev.el`      | `my-dev-server`                              |
+| `my-git.el`      | `my-git-status`                              |
+| `my-test.el`     | `my-test`                                    |
 
 Each ends with `(provide 'name)`, which is what makes `(require 'my-editing)`
 work once the directory is on `load-path`.
@@ -142,7 +142,7 @@ called. The trailing `t` marks it `interactive`, so it appears in `M-x`.
 
 The file's own footer sets `no-byte-compile`, `no-update-autoloads` and
 `no-native-compile` — it is generated output, and it says so in its first
-line: *automatically extracted autoloads (do not edit)*.
+line: _automatically extracted autoloads (do not edit)_.
 
 Unlike the `.elc` files, this one **is** committed. It is a small text file,
 it is what makes the commands discoverable on a fresh checkout, and
@@ -155,7 +155,7 @@ Emacs prefers a `.elc` over its `.el` when both are present and the `.elc` is
 newer, so the compiled file is what actually loads.
 
 :::warning[A stale `.elc` silently wins]
-If a `.elc` is *newer* than its source, Emacs loads it and your edit does not
+If a `.elc` is _newer_ than its source, Emacs loads it and your edit does not
 take effect. This is the single most confusing thing about a compiled
 configuration: the file you are editing is not the file being run.
 
@@ -170,16 +170,16 @@ None of the `.elc` files are committed — see below.
 
 `QDtb/.gitignore` has a long Emacs section, and everything in it is generated:
 
-| Pattern | What it excludes |
-|---|---|
-| `*.elc`, `user-lisp/*.elc` | Byte-compiled output. Regenerated from the source, and **architecture- and version-specific** |
-| `/eln-cache/`, `native-lisp/` | Native compilation output (Emacs 28+) — the same, more so |
-| `/elpa/`, `elpa/`, `/straight/`, `/elpaca/` | Downloaded packages, from whichever package manager |
-| `custom.el` | Written by Emacs's Customize interface |
-| `gnupg/` | `package.el`'s signature keyring |
-| `/auto-save-list/`, `auto-save-list/` | Recovery state |
-| `\#*\#`, `.\#*` | Auto-saves and lock files |
-| `/places`, `recentf`, `/url/`, `/var/`, `/etc/`, `/eshell/`, `/tramp`, `/games/` | Per-machine runtime state |
+| Pattern                                                                          | What it excludes                                                                              |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `*.elc`, `user-lisp/*.elc`                                                       | Byte-compiled output. Regenerated from the source, and **architecture- and version-specific** |
+| `/eln-cache/`, `native-lisp/`                                                    | Native compilation output (Emacs 28+) — the same, more so                                     |
+| `/elpa/`, `elpa/`, `/straight/`, `/elpaca/`                                      | Downloaded packages, from whichever package manager                                           |
+| `custom.el`                                                                      | Written by Emacs's Customize interface                                                        |
+| `gnupg/`                                                                         | `package.el`'s signature keyring                                                              |
+| `/auto-save-list/`, `auto-save-list/`                                            | Recovery state                                                                                |
+| `\#*\#`, `.\#*`                                                                  | Auto-saves and lock files                                                                     |
+| `/places`, `recentf`, `/url/`, `/var/`, `/etc/`, `/eshell/`, `/tramp`, `/games/` | Per-machine runtime state                                                                     |
 
 Two of these matter more than the rest.
 
@@ -188,7 +188,7 @@ an `.eln` to the architecture as well. Committing them means a checkout on
 another machine loads bytecode built for an Emacs that is not there. They are
 build output, and rebuilding them is one command.
 
-**`elpa/`.** Downloaded packages are not your configuration; the *list* of
+**`elpa/`.** Downloaded packages are not your configuration; the _list_ of
 them is. `package-selected-packages` in `custom.el` would normally be that
 list — except `custom.el` is ignored too, so the record lives in `init.el`'s
 `(require 'atomic-chrome)`. With one package that is fine. With more, the

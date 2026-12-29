@@ -54,8 +54,7 @@ const BANNER_RULE = /([-=~_*#\u2500\u2501.\u00b7])\1{3,}/u;
 function isProse(text: string): boolean {
   if (text.length === 0) return false;
   if (DECORATION.test(text)) return false;
-  if (FOLD_MARKER.test(text) && text.replace(FOLD_MARKER, "").trim() === "")
-    return false;
+  if (FOLD_MARKER.test(text) && text.replace(FOLD_MARKER, "").trim() === "") return false;
   if (BANNER_RULE.test(text)) {
     const letters = text.replace(/[^\p{L}\p{N}]/gu, "").length;
     if (letters <= 24) return false;
@@ -142,9 +141,7 @@ export function parseHeader(source: string): LuaHeader {
   const hasDocLines = block.some((entry) => entry.doc);
   // A file that documents itself gets read on its own terms: the `--` notes
   // interleaved with a `---` block are working notes, not the description.
-  const relevant = hasDocLines
-    ? block.filter((entry) => entry.doc || entry.text === "")
-    : block;
+  const relevant = hasDocLines ? block.filter((entry) => entry.doc || entry.text === "") : block;
 
   let moduleName = "";
   let hasModuleTag = false;
@@ -267,9 +264,7 @@ interface Declaration {
 }
 
 function matchDeclaration(line: string): Declaration | null {
-  const statement = line.match(
-    /^\s*(local\s+)?function\s+([\w.:]+)\s*\(([^)]*)\)/,
-  );
+  const statement = line.match(/^\s*(local\s+)?function\s+([\w.:]+)\s*\(([^)]*)\)/);
   if (statement !== null) {
     return {
       name: statement[2],
@@ -283,13 +278,8 @@ function matchDeclaration(line: string): Declaration | null {
   // are dozens of those in this configuration — autocmd callbacks, mini.nvim
   // options, picker mappings. Requiring either a qualified name or an explicit
   // `local` is what tells the two apart without parsing the enclosing table.
-  const assignment = line.match(
-    /^\s*(local\s+)?([\w.]+)\s*=\s*function\s*\(([^)]*)\)/,
-  );
-  if (
-    assignment !== null &&
-    (assignment[1] !== undefined || assignment[2].includes("."))
-  ) {
+  const assignment = line.match(/^\s*(local\s+)?([\w.]+)\s*=\s*function\s*\(([^)]*)\)/);
+  if (assignment !== null && (assignment[1] !== undefined || assignment[2].includes("."))) {
     return {
       name: assignment[2],
       signature: assignment[3].trim(),

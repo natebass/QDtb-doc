@@ -10,11 +10,11 @@ sidebar_position: 10
 Three files in
 [`QDtb/VSCode/`](https://github.com/natebass/QDtb/tree/master/VSCode):
 
-| File | What it is |
-|---|---|
-| `settings_sept_2026.jsonc` | The current user settings — everything below |
-| `keybindings_sept_2026.jsonc` | Four keybindings |
-| `settings_old.jsonc` | The previous generation, kept for reference |
+| File                          | What it is                                   |
+| ----------------------------- | -------------------------------------------- |
+| `settings_sept_2026.jsonc`    | The current user settings — everything below |
+| `keybindings_sept_2026.jsonc` | Four keybindings                             |
+| `settings_old.jsonc`          | The previous generation, kept for reference  |
 
 They are dated rather than versioned because VS Code settings drift: names get
 deprecated, defaults change, and a setting that was worth writing down in 2024
@@ -37,24 +37,24 @@ window title, and the PowerShell extension's own panels.
 
 ## Editor
 
-| Setting | Value | What it does |
-|---|---|---|
-| `editor.wordWrap` | `"on"` | Wrap at the viewport width. No horizontal scrolling |
-| `editor.lineNumbers` | `"off"` | No line-number gutter |
-| `editor.lineHeight` | `1.2` | A multiplier of the font size when under 8; tight |
-| `editor.cursorBlinking` | `"solid"` | The cursor does not blink |
-| `editor.guides.indentation` | `false` | No vertical indentation guides |
-| `editor.guides.highlightActiveIndentation` | `false` | Would highlight the guide you are inside — moot with guides off |
-| `editor.guides.highlightActiveBracketPair` | `false` | No emphasis on the bracket pair containing the cursor |
-| `editor.foldingHighlight` | `false` | No background tint on a collapsed range |
-| `editor.fontVariations` | `true` | Enables variable-font axes. Needs a variable font to do anything |
-| `editor.fontLigatures` | `true` | `=>`, `!==`, `->` render as single glyphs |
-| `editor.minimap.scale` | `2` | Minimap at 2× the smallest size. Valid range 1–3 |
-| `editor.hideCursorInOverviewRuler` | `true` | No cursor marker on the right-hand ruler |
-| `editor.overviewRulerBorder` | `false` | No border between the ruler and the text |
-| `editor.renderLineHighlight` | `"none"` | The current line is not highlighted at all |
-| `editor.occurrencesHighlight` | `"off"` | Other occurrences of the symbol under the cursor are not highlighted |
-| `editor.tabCompletion` | `"on"` | `<Tab>` accepts the best suggestion |
+| Setting                                    | Value     | What it does                                                         |
+| ------------------------------------------ | --------- | -------------------------------------------------------------------- |
+| `editor.wordWrap`                          | `"on"`    | Wrap at the viewport width. No horizontal scrolling                  |
+| `editor.lineNumbers`                       | `"off"`   | No line-number gutter                                                |
+| `editor.lineHeight`                        | `1.2`     | A multiplier of the font size when under 8; tight                    |
+| `editor.cursorBlinking`                    | `"solid"` | The cursor does not blink                                            |
+| `editor.guides.indentation`                | `false`   | No vertical indentation guides                                       |
+| `editor.guides.highlightActiveIndentation` | `false`   | Would highlight the guide you are inside — moot with guides off      |
+| `editor.guides.highlightActiveBracketPair` | `false`   | No emphasis on the bracket pair containing the cursor                |
+| `editor.foldingHighlight`                  | `false`   | No background tint on a collapsed range                              |
+| `editor.fontVariations`                    | `true`    | Enables variable-font axes. Needs a variable font to do anything     |
+| `editor.fontLigatures`                     | `true`    | `=>`, `!==`, `->` render as single glyphs                            |
+| `editor.minimap.scale`                     | `2`       | Minimap at 2× the smallest size. Valid range 1–3                     |
+| `editor.hideCursorInOverviewRuler`         | `true`    | No cursor marker on the right-hand ruler                             |
+| `editor.overviewRulerBorder`               | `false`   | No border between the ruler and the text                             |
+| `editor.renderLineHighlight`               | `"none"`  | The current line is not highlighted at all                           |
+| `editor.occurrencesHighlight`              | `"off"`   | Other occurrences of the symbol under the cursor are not highlighted |
+| `editor.tabCompletion`                     | `"on"`    | `<Tab>` accepts the best suggestion                                  |
 
 ### `editor.wordSeparators`
 
@@ -65,10 +65,10 @@ window title, and the PowerShell extension's own panels.
 This is VS Code's default list **with `$` removed**. The difference is the
 whole point:
 
-| Text | Default | Here |
-|---|---|---|
-| `$profile` | two words — `$` then `profile` | one word |
-| `$PSScriptRoot` | two words | one word |
+| Text            | Default                        | Here     |
+| --------------- | ------------------------------ | -------- |
+| `$profile`      | two words — `$` then `profile` | one word |
+| `$PSScriptRoot` | two words                      | one word |
 
 Double-clicking, `Ctrl+D` and word-wise cursor movement all follow this list,
 so a PowerShell variable or a jQuery-style identifier selects as a unit. Given
@@ -80,12 +80,12 @@ one word without changing anything.
 
 ## Explorer
 
-| Setting | Value | What it does |
-|---|---|---|
-| `explorer.confirmDelete` | `false` | Delete without a dialog — files go to the trash, so this is recoverable |
-| `explorer.confirmDragAndDrop` | `false` | Move by dragging without confirming |
-| `explorer.confirmPasteNative` | `false` | Paste files from the OS file manager without confirming |
-| `explorer.excludeGitIgnore` | `true` | Hide everything `.gitignore` matches |
+| Setting                       | Value   | What it does                                                            |
+| ----------------------------- | ------- | ----------------------------------------------------------------------- |
+| `explorer.confirmDelete`      | `false` | Delete without a dialog — files go to the trash, so this is recoverable |
+| `explorer.confirmDragAndDrop` | `false` | Move by dragging without confirming                                     |
+| `explorer.confirmPasteNative` | `false` | Paste files from the OS file manager without confirming                 |
+| `explorer.excludeGitIgnore`   | `true`  | Hide everything `.gitignore` matches                                    |
 
 `excludeGitIgnore` is the significant one: `node_modules`, `dist` and `build`
 disappear from the tree without needing `files.exclude` entries for each. It
@@ -93,12 +93,12 @@ also means a file you cannot find in the tree may simply be ignored.
 
 ## Files
 
-| Setting | Value | What it does |
-|---|---|---|
-| `files.exclude` | `{"**/.git": false}` | Overrides VS Code's default of hiding `.git`, so the directory is visible |
-| `files.autoSave` | `"onFocusChange"` | Save when the editor loses focus |
-| `files.defaultLanguage` | `"powershell"` | The language a new untitled file starts in |
-| `files.associations` | `{"*.css": "tailwindcss"}` | Every `.css` file opens in the Tailwind CSS language mode |
+| Setting                 | Value                      | What it does                                                              |
+| ----------------------- | -------------------------- | ------------------------------------------------------------------------- |
+| `files.exclude`         | `{"**/.git": false}`       | Overrides VS Code's default of hiding `.git`, so the directory is visible |
+| `files.autoSave`        | `"onFocusChange"`          | Save when the editor loses focus                                          |
+| `files.defaultLanguage` | `"powershell"`             | The language a new untitled file starts in                                |
+| `files.associations`    | `{"*.css": "tailwindcss"}` | Every `.css` file opens in the Tailwind CSS language mode                 |
 
 `files.autoSave: "onFocusChange"` is the same policy as Neovim's
 [autosave](/docs/neovim/custom#autosave), which writes on `FocusLost`.
@@ -114,16 +114,16 @@ Scoping it to the projects that need it means moving the setting into their
 
 ## Git and diffs
 
-| Setting | Value | What it does |
-|---|---|---|
-| `git.openRepositoryInParentFolders` | `"always"` | Opening a subfolder still finds the repository above it, without asking |
-| `git.confirmSync` | `false` | Sync pulls and pushes with no dialog |
-| `git.autofetch` | `true` | Fetch periodically in the background |
-| `git.enableSmartCommit` | `true` | With nothing staged, commit **all** changes |
-| `diffEditor.renderSideBySide` | `true` | Two panes rather than inline |
-| `diffEditor.ignoreTrimWhitespace` | `false` | **Show** whitespace-only changes. VS Code hides them by default |
-| `scm.inputFontSize` | `12` | The commit-message box |
-| `scm.diffDecorations` | `"minimap"` | Change markers in the minimap only — not in the gutter or the overview ruler |
+| Setting                             | Value       | What it does                                                                 |
+| ----------------------------------- | ----------- | ---------------------------------------------------------------------------- |
+| `git.openRepositoryInParentFolders` | `"always"`  | Opening a subfolder still finds the repository above it, without asking      |
+| `git.confirmSync`                   | `false`     | Sync pulls and pushes with no dialog                                         |
+| `git.autofetch`                     | `true`      | Fetch periodically in the background                                         |
+| `git.enableSmartCommit`             | `true`      | With nothing staged, commit **all** changes                                  |
+| `diffEditor.renderSideBySide`       | `true`      | Two panes rather than inline                                                 |
+| `diffEditor.ignoreTrimWhitespace`   | `false`     | **Show** whitespace-only changes. VS Code hides them by default              |
+| `scm.inputFontSize`                 | `12`        | The commit-message box                                                       |
+| `scm.diffDecorations`               | `"minimap"` | Change markers in the minimap only — not in the gutter or the overview ruler |
 
 `ignoreTrimWhitespace: false` is the one worth knowing: the default hides
 trailing-whitespace changes in the diff view, which means a diff can look
@@ -134,21 +134,21 @@ brakes — commit everything, push without a dialog.
 
 ## Terminal
 
-| Setting | Value | What it does |
-|---|---|---|
-| `terminal.integrated.defaultLocation` | `"editor"` | Terminals open as **editor tabs**, not in the bottom panel |
-| `terminal.integrated.fontFamily` | `"'Cousine Nerd Font'"` | A Nerd Font, for the glyphs oh-my-posh and eza use |
-| `terminal.integrated.fontSize` | `12` | |
-| `terminal.integrated.fontLigatures.enabled` | `true` | Ligatures in the terminal too |
-| `terminal.integrated.cursorStyle` | `"line"` | A bar |
-| `terminal.integrated.cursorStyleInactive` | `"none"` | The cursor **disappears** in an unfocused terminal |
-| `terminal.integrated.tabs.defaultIcon` | `"lightbulb"` | The icon on the tab |
-| `terminal.integrated.enablePersistentSessions` | `false` | Terminals do not survive a reload or restart |
-| `terminal.integrated.confirmOnKill` | `"never"` | Close a terminal with a running process without asking |
-| `terminal.integrated.enableMultiLinePasteWarning` | `"never"` | Paste multiple lines without the "are you sure" dialog |
-| `terminal.integrated.initialHint` | `false` | No "press Ctrl+I to ask Copilot" hint in a new terminal |
-| `terminal.integrated.env.linux` | `{}` | No extra environment variables |
-| `terminal.integrated.env.windows` | `{}` | The same |
+| Setting                                           | Value                   | What it does                                               |
+| ------------------------------------------------- | ----------------------- | ---------------------------------------------------------- |
+| `terminal.integrated.defaultLocation`             | `"editor"`              | Terminals open as **editor tabs**, not in the bottom panel |
+| `terminal.integrated.fontFamily`                  | `"'Cousine Nerd Font'"` | A Nerd Font, for the glyphs oh-my-posh and eza use         |
+| `terminal.integrated.fontSize`                    | `12`                    |                                                            |
+| `terminal.integrated.fontLigatures.enabled`       | `true`                  | Ligatures in the terminal too                              |
+| `terminal.integrated.cursorStyle`                 | `"line"`                | A bar                                                      |
+| `terminal.integrated.cursorStyleInactive`         | `"none"`                | The cursor **disappears** in an unfocused terminal         |
+| `terminal.integrated.tabs.defaultIcon`            | `"lightbulb"`           | The icon on the tab                                        |
+| `terminal.integrated.enablePersistentSessions`    | `false`                 | Terminals do not survive a reload or restart               |
+| `terminal.integrated.confirmOnKill`               | `"never"`               | Close a terminal with a running process without asking     |
+| `terminal.integrated.enableMultiLinePasteWarning` | `"never"`               | Paste multiple lines without the "are you sure" dialog     |
+| `terminal.integrated.initialHint`                 | `false`                 | No "press Ctrl+I to ask Copilot" hint in a new terminal    |
+| `terminal.integrated.env.linux`                   | `{}`                    | No extra environment variables                             |
+| `terminal.integrated.env.windows`                 | `{}`                    | The same                                                   |
 
 `defaultLocation: "editor"` is the structural choice here, and it pairs with
 `powershell.integratedConsole.startLocation: "Editor"` below: terminals are
@@ -182,16 +182,16 @@ terminal means adding its command here too.
 
 ## PowerShell extension
 
-| Setting | Value | What it does |
-|---|---|---|
-| `powershell.integratedConsole.startLocation` | `"Editor"` | The PowerShell console opens as an editor tab, matching the terminal setting above |
-| `powershell.integratedConsole.showOnStartup` | `false` | Do not open it automatically |
-| `powershell.integratedConsole.focusConsoleOnExecute` | `false` | `F8` runs the selection and leaves focus in the editor |
-| `powershell.pester.codeLens` | `false` | No "Run tests" / "Debug tests" links above `Describe` blocks |
-| `powershell.codeFolding.showLastLine` | `false` | A collapsed block hides its closing brace as well |
-| `powershell.promptToUpdatePowerShell` | `false` | No update nag |
-| `powershell.buttons.showPanelMovementButtons` | `true` | Panel movement buttons in the console title bar |
-| `powershell.sideBar.CommandExplorerVisibility` | `true` | The Command Explorer in the sidebar |
+| Setting                                              | Value      | What it does                                                                       |
+| ---------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------- |
+| `powershell.integratedConsole.startLocation`         | `"Editor"` | The PowerShell console opens as an editor tab, matching the terminal setting above |
+| `powershell.integratedConsole.showOnStartup`         | `false`    | Do not open it automatically                                                       |
+| `powershell.integratedConsole.focusConsoleOnExecute` | `false`    | `F8` runs the selection and leaves focus in the editor                             |
+| `powershell.pester.codeLens`                         | `false`    | No "Run tests" / "Debug tests" links above `Describe` blocks                       |
+| `powershell.codeFolding.showLastLine`                | `false`    | A collapsed block hides its closing brace as well                                  |
+| `powershell.promptToUpdatePowerShell`                | `false`    | No update nag                                                                      |
+| `powershell.buttons.showPanelMovementButtons`        | `true`     | Panel movement buttons in the console title bar                                    |
+| `powershell.sideBar.CommandExplorerVisibility`       | `true`     | The Command Explorer in the sidebar                                                |
 
 `pester.codeLens: false` with the code-lens links gone means tests are run from
 a terminal — which is what
@@ -200,12 +200,12 @@ the code lens would.
 
 ## Window
 
-| Setting | Value | What it does |
-|---|---|---|
-| `window.openWithoutArgumentsInNewWindow` | `"off"` | Launching `code` with no path reuses the last window |
-| `window.menuBarVisibility` | `"visible"` | Keep the menu bar |
-| `window.restoreWindows` | `"none"` | Start with no windows restored |
-| `window.commandCenter` | `false` | No search/command box in the title bar |
+| Setting                                  | Value       | What it does                                         |
+| ---------------------------------------- | ----------- | ---------------------------------------------------- |
+| `window.openWithoutArgumentsInNewWindow` | `"off"`     | Launching `code` with no path reuses the last window |
+| `window.menuBarVisibility`               | `"visible"` | Keep the menu bar                                    |
+| `window.restoreWindows`                  | `"none"`    | Start with no windows restored                       |
+| `window.commandCenter`                   | `false`     | No search/command box in the title bar               |
 
 ### `window.title`
 
@@ -219,14 +219,14 @@ Renders as:
 ● settings.json — ● QDtb-doc — master — Default
 ```
 
-| Variable | Value |
-|---|---|
-| `${dirty}` | A dot when the active editor has unsaved changes |
-| `${activeEditorShort}` | The file name, no path |
-| `${activeRepositoryName}` | The repository folder name |
-| `${activeRepositoryBranchName}` | The current branch |
-| `${profileName}` | The VS Code profile |
-| `${separator}` | ` — `, and it is **omitted** when the segments around it are empty |
+| Variable                        | Value                                                            |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `${dirty}`                      | A dot when the active editor has unsaved changes                 |
+| `${activeEditorShort}`          | The file name, no path                                           |
+| `${activeRepositoryName}`       | The repository folder name                                       |
+| `${activeRepositoryBranchName}` | The current branch                                               |
+| `${profileName}`                | The VS Code profile                                              |
+| `${separator}`                  | `—`, and it is **omitted** when the segments around it are empty |
 
 `${dirty}` appears twice, which shows the marker whether you are reading the
 title left-to-right from the file or from the repository. The repository and
@@ -239,18 +239,18 @@ with no filename at all.
 
 ## Workbench
 
-| Setting | Value | What it does |
-|---|---|---|
-| `workbench.colorTheme` | `"PowerShell ISE"` | From the PowerShell extension — a light theme |
-| `workbench.iconTheme` | `"kary-pro-colors-icons"` | Kary Pro Colors |
-| `workbench.statusBar.visible` | `false` | No status bar |
-| `workbench.activityBar.location` | `"top"` | The activity bar runs horizontally above the sidebar |
-| `workbench.layoutControl.enabled` | `false` | No layout toggle in the title bar |
-| `workbench.startupEditor` | `"none"` | Open to an empty workbench |
-| `workbench.editor.empty.hint` | `"hidden"` | No keyboard-shortcut hint on the empty editor |
-| `workbench.editor.enablePreview` | `false` | Single-clicking a file opens a **permanent** tab, not an italic preview one |
-| `workbench.editor.editorActionsLocation` | `"titleBar"` | Editor actions in the title bar rather than the tab bar |
-| `workbench.editor.pinnedTabSizing` | `"compact"` | A pinned tab shrinks to its icon |
+| Setting                                  | Value                     | What it does                                                                |
+| ---------------------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `workbench.colorTheme`                   | `"PowerShell ISE"`        | From the PowerShell extension — a light theme                               |
+| `workbench.iconTheme`                    | `"kary-pro-colors-icons"` | Kary Pro Colors                                                             |
+| `workbench.statusBar.visible`            | `false`                   | No status bar                                                               |
+| `workbench.activityBar.location`         | `"top"`                   | The activity bar runs horizontally above the sidebar                        |
+| `workbench.layoutControl.enabled`        | `false`                   | No layout toggle in the title bar                                           |
+| `workbench.startupEditor`                | `"none"`                  | Open to an empty workbench                                                  |
+| `workbench.editor.empty.hint`            | `"hidden"`                | No keyboard-shortcut hint on the empty editor                               |
+| `workbench.editor.enablePreview`         | `false`                   | Single-clicking a file opens a **permanent** tab, not an italic preview one |
+| `workbench.editor.editorActionsLocation` | `"titleBar"`              | Editor actions in the title bar rather than the tab bar                     |
+| `workbench.editor.pinnedTabSizing`       | `"compact"`               | A pinned tab shrinks to its icon                                            |
 
 `enablePreview: false` and `pinnedTabSizing: "compact"` go together: every file
 you open stays open, so pinning and compacting is how the tab bar stays
@@ -262,13 +262,13 @@ column, and the language mode. The branch is in the
 
 ## Extensions and updates
 
-| Setting | Value | What it does |
-|---|---|---|
-| `extensions.ignoreRecommendations` | `true` | No "recommended extensions" prompts |
-| `extensions.autoCheckUpdates` | `true` | Check for extension updates |
-| `extensions.autoUpdate` | `"on"` | And install them |
-| `update.mode` | `"manual"` | **VS Code itself** does not auto-update |
-| `update.showReleaseNotes` | `false` | No release notes tab after an update |
+| Setting                            | Value      | What it does                            |
+| ---------------------------------- | ---------- | --------------------------------------- |
+| `extensions.ignoreRecommendations` | `true`     | No "recommended extensions" prompts     |
+| `extensions.autoCheckUpdates`      | `true`     | Check for extension updates             |
+| `extensions.autoUpdate`            | `"on"`     | And install them                        |
+| `update.mode`                      | `"manual"` | **VS Code itself** does not auto-update |
+| `update.showReleaseNotes`          | `false`    | No release notes tab after an update    |
 
 The split is deliberate: extensions update themselves, the editor does not.
 An editor that updates itself changes under you; an extension that does not
@@ -276,20 +276,20 @@ update breaks against the language server it talks to.
 
 ## Debug, notebooks, markdown, Zen mode
 
-| Setting | Value | What it does |
-|---|---|---|
-| `debug.openDebug` | `"neverOpen"` | Do not switch to the Debug view when a session starts |
-| `debug.showBreakpointsInOverviewRuler` | `true` | Breakpoint markers on the right-hand ruler |
-| `debug.console.fontSize` | `11` | |
-| `notebook.output.fontSize` | `14` | |
-| `notebook.output.lineHeight` | `1` | |
-| `notebook.markup.fontSize` | `14` | Markdown cells |
-| `notebook.insertFinalNewline` | `true` | Trailing newline in code cells on save |
-| `markdown.preview.lineHeight` | `1` | |
-| `zenMode.showTabs` | `"none"` | No tab bar in Zen mode |
+| Setting                                | Value         | What it does                                          |
+| -------------------------------------- | ------------- | ----------------------------------------------------- |
+| `debug.openDebug`                      | `"neverOpen"` | Do not switch to the Debug view when a session starts |
+| `debug.showBreakpointsInOverviewRuler` | `true`        | Breakpoint markers on the right-hand ruler            |
+| `debug.console.fontSize`               | `11`          |                                                       |
+| `notebook.output.fontSize`             | `14`          |                                                       |
+| `notebook.output.lineHeight`           | `1`           |                                                       |
+| `notebook.markup.fontSize`             | `14`          | Markdown cells                                        |
+| `notebook.insertFinalNewline`          | `true`        | Trailing newline in code cells on save                |
+| `markdown.preview.lineHeight`          | `1`           |                                                       |
+| `zenMode.showTabs`                     | `"none"`      | No tab bar in Zen mode                                |
 
 `debug.showBreakpointsInOverviewRuler: true` is one of the few things turned
-*on* in the chrome-removal list. With [line numbers off](#editor) and no
+_on_ in the chrome-removal list. With [line numbers off](#editor) and no
 current-line highlight, the ruler is the only place a breakpoint is visible.
 
 `powershell/Scripts/Getting Started with .NET.dib` is the notebook those
@@ -297,11 +297,11 @@ notebook settings are for.
 
 ## Security and tasks
 
-| Setting | Value | What it does |
-|---|---|---|
-| `security.workspace.trust.startupPrompt` | `"always"` | Always ask whether to trust a folder |
-| `security.workspace.trust.untrustedFiles` | `"open"` | Open files from an untrusted folder without a second prompt |
-| `task.allowAutomaticTasks` | `"on"` | Run a folder's `runOn: folderOpen` tasks automatically |
+| Setting                                   | Value      | What it does                                                |
+| ----------------------------------------- | ---------- | ----------------------------------------------------------- |
+| `security.workspace.trust.startupPrompt`  | `"always"` | Always ask whether to trust a folder                        |
+| `security.workspace.trust.untrustedFiles` | `"open"`   | Open files from an untrusted folder without a second prompt |
+| `task.allowAutomaticTasks`                | `"on"`     | Run a folder's `runOn: folderOpen` tasks automatically      |
 
 :::warning[`allowAutomaticTasks` runs code from the folder]
 A `tasks.json` with `"runOn": "folderOpen"` executes as soon as the folder is
@@ -330,25 +330,25 @@ between a cloned repository and an arbitrary command.
 
 On everywhere, then turned off for four languages:
 
-| Language | Why it is off |
-|---|---|
-| `plaintext` | Prose, where completions are noise |
-| `scminput` | The commit-message box — suggestions there write your history |
-| `powershell` | |
-| `jsonc` | Settings and config files, where a plausible-looking invented key is worse than no suggestion |
+| Language     | Why it is off                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------------- |
+| `plaintext`  | Prose, where completions are noise                                                            |
+| `scminput`   | The commit-message box — suggestions there write your history                                 |
+| `powershell` |                                                                                               |
+| `jsonc`      | Settings and config files, where a plausible-looking invented key is worse than no suggestion |
 
 `markdown`, `typescriptreact` and `javascript` are listed explicitly although
 `"*": true` already covers them, which makes the intent readable rather than
 inferred.
 
-| Setting | Value | What it does |
-|---|---|---|
-| `github.copilot.nextEditSuggestions.enabled` | `true` | Suggests the *next* edit, not just a completion at the cursor |
-| `github.copilot.chat.codesearch.enabled` | `true` | Chat can search the workspace for context |
-| `github.copilot.chat.languageContext.typescript.enabled` | `true` | Extra TypeScript context for chat |
-| `github.copilot.chat.newWorkspaceCreation.enabled` | `true` | Chat can scaffold a new workspace |
-| `chat.permissions.default` | `"autopilot"` | The default permission level for chat tool calls |
-| `chat.mcp.gallery.enabled` | `true` | The MCP server gallery |
+| Setting                                                  | Value         | What it does                                                  |
+| -------------------------------------------------------- | ------------- | ------------------------------------------------------------- |
+| `github.copilot.nextEditSuggestions.enabled`             | `true`        | Suggests the _next_ edit, not just a completion at the cursor |
+| `github.copilot.chat.codesearch.enabled`                 | `true`        | Chat can search the workspace for context                     |
+| `github.copilot.chat.languageContext.typescript.enabled` | `true`        | Extra TypeScript context for chat                             |
+| `github.copilot.chat.newWorkspaceCreation.enabled`       | `true`        | Chat can scaffold a new workspace                             |
+| `chat.permissions.default`                               | `"autopilot"` | The default permission level for chat tool calls              |
+| `chat.mcp.gallery.enabled`                               | `true`        | The MCP server gallery                                        |
 
 ## Language-specific
 
@@ -386,16 +386,16 @@ This is the only language-specific block still active. Nine more —
 project's own `pyproject.toml` or `ruff.toml` decides. A project with no ruff
 configuration gets ruff's defaults (`E4`, `E7`, `E9`, `F`).
 
-The five ignored rules are all of flake8-annotations' *missing return type*
+The five ignored rules are all of flake8-annotations' _missing return type_
 checks:
 
-| Rule | Missing return type annotation for |
-|---|---|
-| `ANN201` | a public function |
-| `ANN202` | a private function |
+| Rule     | Missing return type annotation for        |
+| -------- | ----------------------------------------- |
+| `ANN201` | a public function                         |
+| `ANN202` | a private function                        |
 | `ANN204` | a special method (`__init__` and friends) |
-| `ANN205` | a static method |
-| `ANN206` | a class method |
+| `ANN205` | a static method                           |
+| `ANN206` | a class method                            |
 
 So parameter annotations are still enforced and return annotations are
 optional. `ANN203` — overloaded method — is not in the list, which is the one
@@ -436,14 +436,14 @@ and Forgejo use the same workflow format, so their directories are listed too.
 
 ## The remaining extensions
 
-| Setting | Value | Extension |
-|---|---|---|
-| `cSpell.userWords` | `Cobex`, `deca`, `lexend`, `nateb`, `tabler`, `turbopack` | Code Spell Checker — the personal dictionary, the same idea as Neovim's [`spell/en.utf-8.add`](/docs/neovim/general#spell) |
-| `peacock.favoriteColors` | Nine named colours | Peacock — tints the window chrome per project, so two windows are distinguishable |
-| `vscode-edge-devtools.headless` | `false` | Edge DevTools opens a visible browser |
-| `redhat.telemetry.enabled` | `true` | Telemetry for every Red Hat extension |
-| `js/ts.updateImportsOnFileMove.enabled` | `"always"` | Rewrite imports when a file moves, without asking |
-| `js/ts.experimental.useTsgo` | `true` | Use the native Go port of the TypeScript compiler |
+| Setting                                 | Value                                                     | Extension                                                                                                                  |
+| --------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `cSpell.userWords`                      | `Cobex`, `deca`, `lexend`, `nateb`, `tabler`, `turbopack` | Code Spell Checker — the personal dictionary, the same idea as Neovim's [`spell/en.utf-8.add`](/docs/neovim/general#spell) |
+| `peacock.favoriteColors`                | Nine named colours                                        | Peacock — tints the window chrome per project, so two windows are distinguishable                                          |
+| `vscode-edge-devtools.headless`         | `false`                                                   | Edge DevTools opens a visible browser                                                                                      |
+| `redhat.telemetry.enabled`              | `true`                                                    | Telemetry for every Red Hat extension                                                                                      |
+| `js/ts.updateImportsOnFileMove.enabled` | `"always"`                                                | Rewrite imports when a file moves, without asking                                                                          |
+| `js/ts.experimental.useTsgo`            | `true`                                                    | Use the native Go port of the TypeScript compiler                                                                          |
 
 Peacock's list is the framework palette: Angular Red `#dd0531`, Azure Blue
 `#007fff`, JavaScript Yellow `#f9e64f`, Mandalorian Blue `#1857a4`, Node Green
@@ -463,12 +463,12 @@ behaving oddly.
 
 `keybindings_sept_2026.jsonc` has four entries.
 
-| Key | Command | When |
-|---|---|---|
-| `ctrl+b` | `workbench.action.toggleSidebarVisibility` | always |
-| `ctrl+s` | `workbench.action.toggleAuxiliaryBar` | always |
-| `ctrl+\`` | `workbench.action.navigateBack` | `terminalEditorFocus` |
-| `ctrl+\`` | Open the PowerShell Extension Terminal | `!terminalEditorFocus` |
+| Key       | Command                                    | When                   |
+| --------- | ------------------------------------------ | ---------------------- |
+| `ctrl+b`  | `workbench.action.toggleSidebarVisibility` | always                 |
+| `ctrl+s`  | `workbench.action.toggleAuxiliaryBar`      | always                 |
+| `ctrl+\`` | `workbench.action.navigateBack`            | `terminalEditorFocus`  |
+| `ctrl+\`` | Open the PowerShell Extension Terminal     | `!terminalEditorFocus` |
 
 Two things to notice:
 
@@ -476,9 +476,9 @@ Two things to notice:
   [`files.autoSave: "onFocusChange"`](#files) there is nothing left for a save
   key to do, so the key was reclaimed.
 - **`ctrl+\`` is a toggle built out of two bindings.** Rather than one command
-  that switches, there are two with opposite `when` clauses: in a terminal it
+  that switches, there are two with opposite `when`clauses: in a terminal it
   navigates back to where you came from, and outside one it opens the
-  PowerShell terminal. The second uses `runCommands` to chain a quick-open
+  PowerShell terminal. The second uses`runCommands` to chain a quick-open
   with a text argument and then accept the first result — a "run this command
   by name" macro, for a command with no id of its own.
 

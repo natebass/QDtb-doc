@@ -147,7 +147,7 @@ with autotrigger left off. The reasoning is in the
 [completion options](/docs/neovim/options#completion): `'autocomplete'` already
 drives the popup and already reaches the server through the `o` flag in
 `'complete'`, so autotrigger would be a second, redundant trigger. Enabling the
-module is still required for everything that happens *around* the menu —
+module is still required for everything that happens _around_ the menu —
 resolving documentation into the `popup` window and applying an item's side
 effects on `<C-y>`: snippet expansion (lua_ls sends snippets because of
 `callSnippet = "Replace"`), auto-imports, and any command the server attaches.
@@ -155,7 +155,7 @@ effects on `<C-y>`: snippet expansion (lua_ls sends snippets because of
 **Signature help** is commented out, with a long note explaining what it would
 take to bring back `mini.completion`'s automatic signature float: hook the
 characters the server nominates as signature triggers, and `vim.schedule` the
-call because `InsertCharPre` fires *before* the character is inserted and the
+call because `InsertCharPre` fires _before_ the character is inserted and the
 server would otherwise resolve the position one column short. It is left in the
 file rather than deleted because the note is the valuable part.
 
@@ -185,7 +185,7 @@ committed.
 Tree-sitter query overrides. There is one subject today: `queries/tsx/`, with
 `highlights.scm` and `textobjects.scm`.
 
-Both open with `;; extends`, which is the directive that makes Neovim *layer*
+Both open with `;; extends`, which is the directive that makes Neovim _layer_
 the file on top of the bundled queries rather than replacing them. Without it,
 these two small files would be the entire TSX highlighting.
 
@@ -245,9 +245,9 @@ one runtime directory doing real work — see
 
 ## Supporting files
 
-| File | Purpose |
-|---|---|
-| `.luarc.json` | lua-language-server settings for editing *this repository*: LuaJIT runtime, third-party checks off, and `vim`, `MiniFiles`, `MiniPick` and `MiniExtra` declared as globals so the server stops flagging them as undefined. |
-| `nvim-pack-lock.json` | `vim.pack`'s lockfile: one commit SHA per plugin, written by `vim.pack` itself. Committing it is what makes a clone reproduce the same plugin revisions. |
-| `LICENSE`, `NOTICE` | Licensing for the configuration and for the vendored material under `colors/`. |
-| `.gitignore` | Covers three ecosystems at once — Neovim's state, Emacs's byte-compiled and package output, and editor swap files. See [Emacs](/docs/other/emacs#what-is-not-committed) for why the Emacs half is as long as it is. |
+| File                  | Purpose                                                                                                                                                                                                                    |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.luarc.json`         | lua-language-server settings for editing _this repository_: LuaJIT runtime, third-party checks off, and `vim`, `MiniFiles`, `MiniPick` and `MiniExtra` declared as globals so the server stops flagging them as undefined. |
+| `nvim-pack-lock.json` | `vim.pack`'s lockfile: one commit SHA per plugin, written by `vim.pack` itself. Committing it is what makes a clone reproduce the same plugin revisions.                                                                   |
+| `LICENSE`, `NOTICE`   | Licensing for the configuration and for the vendored material under `colors/`.                                                                                                                                             |
+| `.gitignore`          | Covers three ecosystems at once — Neovim's state, Emacs's byte-compiled and package output, and editor swap files. See [Emacs](/docs/other/emacs#what-is-not-committed) for why the Emacs half is as long as it is.        |

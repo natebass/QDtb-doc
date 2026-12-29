@@ -30,11 +30,11 @@ build from 4 March 2023.
 There is also **MELPA Stable**, which builds from git tags instead. This
 configuration uses the rolling archive.
 
-| Archive | Enabled here | Versioning | Contents |
-|---|---|---|---|
-| GNU ELPA | yes, by default | Release numbers | FSF-assigned packages |
-| MELPA | yes, added | `YYYYMMDD.HHMM` | Most of the ecosystem, from git |
-| MELPA Stable | no | Tag-based | The same packages, at tagged releases |
+| Archive      | Enabled here    | Versioning      | Contents                              |
+| ------------ | --------------- | --------------- | ------------------------------------- |
+| GNU ELPA     | yes, by default | Release numbers | FSF-assigned packages                 |
+| MELPA        | yes, added      | `YYYYMMDD.HHMM` | Most of the ecosystem, from git       |
+| MELPA Stable | no              | Tag-based       | The same packages, at tagged releases |
 
 ### The `t` at the end
 
@@ -121,7 +121,7 @@ native-lisp/
 - **A timestamp-versioned snapshot** that is stale the moment MELPA rebuilds
   the package.
 
-None of that is configuration. The configuration is the *list* of packages,
+None of that is configuration. The configuration is the _list_ of packages,
 which is one line of `init.el` here.
 
 The same argument applies to
@@ -191,5 +191,5 @@ Neovim. `.gitignore` already has `/straight/` and `/elpaca/` entries, so the
 decision to keep their downloads out has been made in advance.
 
 Given MELPA's timestamp versions, option 3 is the only one that reproduces an
-exact set. Options 1 and 2 reproduce the *list*, which for a configuration
+exact set. Options 1 and 2 reproduce the _list_, which for a configuration
 this size is enough.

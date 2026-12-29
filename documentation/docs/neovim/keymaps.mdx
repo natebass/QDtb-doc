@@ -16,7 +16,7 @@ Click any key to see what it does.
 <KeyboardMap />
 
 :::info[What "free" means here]
-Free means *this configuration does not map it*. Vim's own meaning for the key
+Free means _this configuration does not map it_. Vim's own meaning for the key
 is still there: `c` is free in Normal mode in the sense that nothing here
 rebinds it, but it is still the change operator.
 
@@ -36,26 +36,26 @@ what make the rest make sense.
 Four plugins were bound to keys that already meant something, because they are
 used constantly and the home row is where your fingers are:
 
-| Key | Now | Before |
-|---|---|---|
-| `l` | `mini.jump` forward — the old `f` | move right |
-| `m` | `mini.jump` backward — the old `F` | set a mark |
+| Key | Now                                     | Before          |
+| --- | --------------------------------------- | --------------- |
+| `l` | `mini.jump` forward — the old `f`       | move right      |
+| `m` | `mini.jump` backward — the old `F`      | set a mark      |
 | `v` | `mini.jump2d` — jump anywhere on screen | charwise Visual |
-| `s` | leap | substitute |
+| `s` | leap                                    | substitute      |
 
 Everything displaced landed on a shifted key, or on the leader:
 
-| Displaced | Moved to |
-|---|---|
-| `l` move right | `L` |
-| `h` move left | `,` — because `h` opens `mini.files` on the current file |
-| `m` set mark | `<leader>s` sets mark `a` |
-| `v` charwise Visual | `A` |
-| `V` linewise Visual | `a` |
-| `a` append | `I` |
-| `A` append at end of line | `V` |
-| `x` delete a character | `X` |
-| `f` find character | `l` (mini.jump), and `f` became the fold prefix |
+| Displaced                 | Moved to                                                 |
+| ------------------------- | -------------------------------------------------------- |
+| `l` move right            | `L`                                                      |
+| `h` move left             | `,` — because `h` opens `mini.files` on the current file |
+| `m` set mark              | `<leader>s` sets mark `a`                                |
+| `v` charwise Visual       | `A`                                                      |
+| `V` linewise Visual       | `a`                                                      |
+| `a` append                | `I`                                                      |
+| `A` append at end of line | `V`                                                      |
+| `x` delete a character    | `X`                                                      |
+| `f` find character        | `l` (mini.jump), and `f` became the fold prefix          |
 
 Read the second table as one rotation rather than nine separate decisions:
 the lower-case home row does motion and navigation, and the shifted key does
@@ -74,16 +74,16 @@ Three more moves are worth knowing:
 
 ## Where the conflicts are
 
-Three mappings in this configuration are *shadowed*: an exact mapping exists,
+Three mappings in this configuration are _shadowed_: an exact mapping exists,
 and so does a longer one starting with the same keys. Both work, but the short
 one has to wait [`'timeoutlen'`](/docs/neovim/options#timeoutlen) — 300 ms —
 before Vim gives up waiting for the longer one.
 
-| Key | Waits for | Cost |
-|---|---|---|
-| `<leader>w` (stylua) | `<leader>wd` (delete window) | 300 ms before formatting starts |
-| `<leader>f` (repeat last command) | `<leader>fn` (new file) | 300 ms |
-| `x` (replay the `q` macro) | `xa` `xd` `xf` `xF` `xh` `xr` (mini.surround) | 300 ms before the macro runs |
+| Key                               | Waits for                                     | Cost                            |
+| --------------------------------- | --------------------------------------------- | ------------------------------- |
+| `<leader>w` (stylua)              | `<leader>wd` (delete window)                  | 300 ms before formatting starts |
+| `<leader>f` (repeat last command) | `<leader>fn` (new file)                       | 300 ms                          |
+| `x` (replay the `q` macro)        | `xa` `xd` `xf` `xF` `xh` `xr` (mini.surround) | 300 ms before the macro runs    |
 
 The keyboard shows these in amber.
 
@@ -103,7 +103,7 @@ And two mappings that another plugin quietly takes over:
   Visual mode, but `mini.move` claims `<M-j>` and `<M-k>` — the same keys — in
   Normal and Visual. `mini.move` is set up on `VimEnter`, after
   `after/plugin/keymaps.lua` has run, so it wins everywhere except Insert mode.
-- **`<C-h>`, `<C-j>`, `<C-k>`, `<C-l>`** are set here *and* by `mini.basics`
+- **`<C-h>`, `<C-j>`, `<C-k>`, `<C-l>`** are set here _and_ by `mini.basics`
   with `windows = true`. Both go to the neighbouring window, so nothing is
   visibly different.
 
@@ -119,24 +119,24 @@ without this page — but the shape is worth seeing at once.
 consistent once you see it: **lower case is the everyday action, upper case is
 the bigger or more explicit version of it.**
 
-| | lower case | upper case |
-|---|---|---|
-| `a` | Prettier the current file | *reserved* |
-| `d` | `:restart` | Telescope colour schemes |
-| `e` | `MiniPick.grep` | `MiniPick.files` |
-| `g` / `h` | Goyo with wrap / without wrap | `MiniPick.cli` / `MiniPick.help` |
-| `j` | recall the last command | run the last command |
-| `k` | recall the last search | open the search history window |
-| `l` | open the quickfix window | `MiniPick.grep_live` |
-| `n` | NERDTree | *reserved* |
-| `o` | `cd` to the file's directory | *reserved* |
-| `p` | `MiniExtra` colour schemes | *reserved* |
-| `r` | stop recording / pick a register | start recording into `q` |
-| `s` | set mark `a` | file-wide `:%s//` |
-| `v` | `TZNarrow` | *reserved* |
-| `w` | stylua | *reserved* |
-| `y` | Telescope live grep | Telescope find files |
-| `z` | help prompt, then `:only` | *reserved* |
+|           | lower case                       | upper case                       |
+| --------- | -------------------------------- | -------------------------------- |
+| `a`       | Prettier the current file        | _reserved_                       |
+| `d`       | `:restart`                       | Telescope colour schemes         |
+| `e`       | `MiniPick.grep`                  | `MiniPick.files`                 |
+| `g` / `h` | Goyo with wrap / without wrap    | `MiniPick.cli` / `MiniPick.help` |
+| `j`       | recall the last command          | run the last command             |
+| `k`       | recall the last search           | open the search history window   |
+| `l`       | open the quickfix window         | `MiniPick.grep_live`             |
+| `n`       | NERDTree                         | _reserved_                       |
+| `o`       | `cd` to the file's directory     | _reserved_                       |
+| `p`       | `MiniExtra` colour schemes       | _reserved_                       |
+| `r`       | stop recording / pick a register | start recording into `q`         |
+| `s`       | set mark `a`                     | file-wide `:%s//`                |
+| `v`       | `TZNarrow`                       | _reserved_                       |
+| `w`       | stylua                           | _reserved_                       |
+| `y`       | Telescope live grep              | Telescope find files             |
+| `z`       | help prompt, then `:only`        | _reserved_                       |
 
 Ten upper-case letters — `A`, `I`, `N`, `O`, `P`, `Q`, `t`, `V`, `W`, `Y`, `Z`
 — are mapped to `""`, which is not the same as being free. An empty right-hand
@@ -145,24 +145,24 @@ side is a real mapping that does nothing, and it is there on purpose: it stops
 
 ### The sub-groups
 
-| Prefix | Group |
-|---|---|
-| `<leader>b` | Buffers — `bh` prev, `bl` next, `bb` alternate, `bD` delete |
-| `<leader>M` | [Sessions](/docs/neovim/custom/session-manager#keymaps) — labelled `+Session` in `mini.clue` |
-| `<leader><tab>` | Tab pages — `<tab>` new, `l` last, `f` first, `o` only, `[` `]` move, `d` close |
-| `<leader>u` | UI — `ui` inspect position, `uI` inspect tree, `ur` redraw and clear search |
-| `<leader>x` | Lists — `xl` location, `xq` quickfix |
-| `<leader>c` | Code — `cd` line diagnostics |
-| `<leader>q` | `qq` quit all |
+| Prefix          | Group                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| `<leader>b`     | Buffers — `bh` prev, `bl` next, `bb` alternate, `bD` delete                                  |
+| `<leader>M`     | [Sessions](/docs/neovim/custom/session-manager#keymaps) — labelled `+Session` in `mini.clue` |
+| `<leader><tab>` | Tab pages — `<tab>` new, `l` last, `f` first, `o` only, `[` `]` move, `d` close              |
+| `<leader>u`     | UI — `ui` inspect position, `uI` inspect tree, `ur` redraw and clear search                  |
+| `<leader>x`     | Lists — `xl` location, `xq` quickfix                                                         |
+| `<leader>c`     | Code — `cd` line diagnostics                                                                 |
+| `<leader>q`     | `qq` quit all                                                                                |
 
 ## Mappings outside the keyboard
 
 Two mappings use mouse buttons:
 
-| Button | Action |
-|---|---|
-| `<X1Mouse>` (back thumb) | `<C-o>` — jump backwards |
-| `<X2Mouse>` (forward thumb) | `<C-i>` — jump forwards |
+| Button                      | Action                   |
+| --------------------------- | ------------------------ |
+| `<X1Mouse>` (back thumb)    | `<C-o>` — jump backwards |
+| `<X2Mouse>` (forward thumb) | `<C-i>` — jump forwards  |
 
 These exist because `<Tab>` is mapped to `za` by
 [`fold_this`](/docs/neovim/custom/fold-this), and a terminal cannot tell

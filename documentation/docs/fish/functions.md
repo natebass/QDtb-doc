@@ -13,16 +13,16 @@ Fish autoloads `functions/<name>.fish` the first time `<name>` is called, so
 none of these costs anything at startup — with one exception: `fish_prompt` is
 called before the first prompt is drawn, so its file is read immediately.
 
-| File | Defines |
-|---|---|
-| `fish_prompt.fish` | `fish_prompt`, plus three private helpers |
-| `fish_title.fish` | `fish_title` |
-| `f.fish` | `f` |
-| `gitq.fish` | `gitq` |
-| `multicd.fish` | `multicd` |
-| `better_history_first.fish` | `better_history_first` |
-| `better_history_second.fish` | `better_history_second` |
-| `better_history_third.fish` | `better_history_third` |
+| File                         | Defines                                   |
+| ---------------------------- | ----------------------------------------- |
+| `fish_prompt.fish`           | `fish_prompt`, plus three private helpers |
+| `fish_title.fish`            | `fish_title`                              |
+| `f.fish`                     | `f`                                       |
+| `gitq.fish`                  | `gitq`                                    |
+| `multicd.fish`               | `multicd`                                 |
+| `better_history_first.fish`  | `better_history_first`                    |
+| `better_history_second.fish` | `better_history_second`                   |
+| `better_history_third.fish`  | `better_history_third`                    |
 
 ## The prompt
 
@@ -81,10 +81,10 @@ any repository is only walked once.
 
 The badges, and the reason the caching exists:
 
-| Badge | Shown when | Value |
-|---|---|---|
-| `⬢ 26.9.0` (green) | the repo root or `$PWD` has a `package.json`, and `node` exists | `node -v`, with the leading `v` stripped |
-|  `3.13.1` (yellow) | any of `requirements.txt`, `setup.py`, `pyproject.toml`, `poetry.lock`, `Pipfile` is present | `python -V`, falling back to `python3` |
+| Badge              | Shown when                                                                                   | Value                                    |
+| ------------------ | -------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| `⬢ 26.9.0` (green) | the repo root or `$PWD` has a `package.json`, and `node` exists                              | `node -v`, with the leading `v` stripped |
+| `3.13.1` (yellow)  | any of `requirements.txt`, `setup.py`, `pyproject.toml`, `poetry.lock`, `Pipfile` is present | `python -V`, falling back to `python3`   |
 
 Building this costs a directory walk plus `node -v` and `python -V` — two
 process spawns — and a prompt is drawn on every Enter. So the result is cached
@@ -215,11 +215,11 @@ function better_history_first
 end
 ```
 
-| Function | Returns | Bound to |
-|---|---|---|
-| `better_history_first` | `$history[2]` | `!!` |
-| `better_history_second` | `$history[3]` | `2` |
-| `better_history_third` | `$history[4]` | `3` |
+| Function                | Returns       | Bound to |
+| ----------------------- | ------------- | -------- |
+| `better_history_first`  | `$history[2]` | `!!`     |
+| `better_history_second` | `$history[3]` | `2`      |
+| `better_history_third`  | `$history[4]` | `3`      |
 
 They exist to be called by `abbr --function`, so what they print lands in the
 command line for editing. See

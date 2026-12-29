@@ -10,14 +10,7 @@ import type { ReferenceDir } from "./types.js";
  * and `domscheme-main` is a vendored terminal-palette drop that happens to sit
  * under `colors/`.
  */
-const SKIP_DIRS = new Set([
-  ".git",
-  ".vscode",
-  "doc",
-  "domscheme-main",
-  "node_modules",
-  "parser",
-]);
+const SKIP_DIRS = new Set([".git", ".vscode", "doc", "domscheme-main", "node_modules", "parser"]);
 
 /**
  * Where each top-level directory sits in the reference.
@@ -69,7 +62,10 @@ export function findLuaFiles(root: string): string[] {
 
 /** `lua/config/options.lua` → `lua/config/options`, with POSIX separators. */
 export function toDocPath(relativePath: string): string {
-  return relativePath.replace(/\.lua$/, "").split(path.sep).join("/");
+  return relativePath
+    .replace(/\.lua$/, "")
+    .split(path.sep)
+    .join("/");
 }
 
 /**

@@ -56,7 +56,7 @@ This project uses the native NVIM package manager.
 - Copilot loads on first Insert mode entry and WakaTime after `VimEnter`.
 - `mini.nvim` uses `vim.pack.add(..., { load = false }) to load immediately on startup.
 
-On startup, Neovim prompts to install the missing packages. 
+On startup, Neovim prompts to install the missing packages.
 
 To update, run `:lua vim.pack.update()` and then `:w` in the resulting buffer to save changes to `nvim-pack-lock.json`.
 

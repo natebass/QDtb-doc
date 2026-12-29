@@ -49,30 +49,20 @@ function modifiersMatch(
   a: { ctrl: boolean; shift: boolean; alt: boolean; meta: boolean },
   b: Modifiers,
 ): boolean {
-  return (
-    a.ctrl === b.ctrl &&
-    a.shift === b.shift &&
-    a.alt === b.alt &&
-    a.meta === b.meta
-  );
+  return a.ctrl === b.ctrl && a.shift === b.shift && a.alt === b.alt && a.meta === b.meta;
 }
 
 /**
  * Work out what every key is doing in the current state, in one pass over the
  * mappings rather than one pass per key.
  */
-function buildStates(
-  mode: Mode,
-  mods: Modifiers,
-  prefix: string[],
-): Map<string, KeyState> {
+function buildStates(mode: Mode, mods: Modifiers, prefix: string[]): Map<string, KeyState> {
   const states = new Map<string, KeyState>();
 
   for (const { mapping, tokens } of TOKENISED) {
     if (!expandModes(mapping.modes).has(mode)) continue;
     if (tokens.length <= prefix.length) continue;
-    if (!prefix.every((token, index) => sameToken(token, tokens[index])))
-      continue;
+    if (!prefix.every((token, index) => sameToken(token, tokens[index]))) continue;
 
     const chord = parseToken(tokens[prefix.length]);
     if (chord === null || chord.key === null) continue;
@@ -88,8 +78,7 @@ function buildStates(
   }
 
   for (const state of states.values()) {
-    if (state.exact.length > 0 && state.continues.length > 0)
-      state.status = "conflict";
+    if (state.exact.length > 0 && state.continues.length > 0) state.status = "conflict";
     else if (state.exact.length > 0) state.status = "mapped";
     else state.status = "prefix";
   }
@@ -143,8 +132,7 @@ function Key({
   }
 
   const status = state?.status ?? "free";
-  const legend =
-    mods.shift && def.shifted !== undefined ? def.shifted : def.label;
+  const legend = mods.shift && def.shifted !== undefined ? def.shifted : def.label;
   const hint = state?.exact[0]?.desc ?? state?.exact[0]?.rhs;
 
   return (
@@ -193,10 +181,7 @@ export default function KeyboardMap() {
   const [selected, setSelected] = useState<KeyDef | null>(null);
 
   const prefix = PREFIXES[prefixIndex].tokens;
-  const states = useMemo(
-    () => buildStates(mode, mods, prefix),
-    [mode, mods, prefix],
-  );
+  const states = useMemo(() => buildStates(mode, mods, prefix), [mode, mods, prefix]);
 
   const freeCount = BINDABLE.filter(
     (key) => (states.get(key.id)?.status ?? "free") === "free",
@@ -209,9 +194,7 @@ export default function KeyboardMap() {
         .join("")
     : "";
 
-  const offKeyboard = OFF_KEYBOARD.filter((mapping) =>
-    expandModes(mapping.modes).has(mode),
-  );
+  const offKeyboard = OFF_KEYBOARD.filter((mapping) => expandModes(mapping.modes).has(mode));
 
   const toggleModifier = (name: ModifierName) =>
     setMods((current) => ({ ...current, [name]: !current[name] }));
@@ -328,8 +311,7 @@ export default function KeyboardMap() {
         {selected === null ? (
           <p className={styles.empty}>
             Pick a key to see what it is bound to in{" "}
-            <strong>{MODE_LABELS.find((m) => m.mode === mode)?.label}</strong>{" "}
-            mode.
+            <strong>{MODE_LABELS.find((m) => m.mode === mode)?.label}</strong> mode.
           </p>
         ) : (
           <>
@@ -338,8 +320,8 @@ export default function KeyboardMap() {
             </h3>
             {selectedState === undefined ? (
               <p className={styles.empty}>
-                Nothing in this configuration maps it. Vim&apos;s own meaning
-                for the key still applies.
+                Nothing in this configuration maps it. Vim&apos;s own meaning for the key still
+                applies.
               </p>
             ) : (
               <>
@@ -354,9 +336,7 @@ export default function KeyboardMap() {
                   <>
                     <h4 className={styles.detailSub}>
                       Continues into {selectedState.continues.length} longer
-                      {selectedState.continues.length === 1
-                        ? " mapping"
-                        : " mappings"}
+                      {selectedState.continues.length === 1 ? " mapping" : " mappings"}
                     </h4>
                     <ul className={styles.mappings}>
                       {selectedState.continues.map((mapping, index) => (

@@ -9,10 +9,10 @@ sidebar_position: 1
 
 Settings for other tools.
 
-| Tool | Description |
-|---|---|
-| [Emacs](./emacs.md) | Emacs 31 configuration |
-| [IntelliJ](./intellij.md) | IdeaVim configuration and other settings for JetBrains IDEs |
-| [VS Code](./vscode.md) | VSCode settings and keymaps |
-| [Documentation](../docusaurus/intro.md) | This Docusaurus documentation site |
-| [Templates](./templates.md) | Common file templates |
+| Tool                                    | Description                                                 |
+| --------------------------------------- | ----------------------------------------------------------- |
+| [Emacs](./emacs.md)                     | Emacs 31 configuration                                      |
+| [IntelliJ](./intellij.md)               | IdeaVim configuration and other settings for JetBrains IDEs |
+| [VS Code](./vscode.md)                  | VSCode settings and keymaps                                 |
+| [Documentation](../docusaurus/intro.md) | This Docusaurus documentation site                          |
+| [Templates](./templates.md)             | Common file templates                                       |

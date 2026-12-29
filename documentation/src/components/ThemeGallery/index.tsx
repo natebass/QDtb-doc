@@ -169,13 +169,7 @@ function tokenStyle(scheme: Scheme, group: string, fallbackFg: string) {
 
 // ── Pieces ───────────────────────────────────────────────────────────────────
 
-function Buffer({
-  scheme,
-  background,
-}: {
-  scheme: Scheme;
-  background: Background;
-}) {
+function Buffer({ scheme, background }: { scheme: Scheme; background: Background }) {
   const bg = surface(scheme, background);
   const fg = scheme.Normal?.fg ?? (background === "dark" ? "#e0e0e0" : "#202020");
   const cursorLine = scheme.CursorLine?.bg;
@@ -199,10 +193,7 @@ function Buffer({
                   background: onCursor ? cursorLine : undefined,
                 }}
               >
-                <span
-                  className={styles.gutter}
-                  style={{ color: onCursor ? cursorLineNr : lineNr }}
-                >
+                <span className={styles.gutter} style={{ color: onCursor ? cursorLineNr : lineNr }}>
                   {index + 1}
                 </span>
                 <span
@@ -256,27 +247,16 @@ const SWATCHES: [group: string, label: string][] = [
   ["DiffDelete", "delete"],
 ];
 
-function Swatches({
-  scheme,
-  background,
-}: {
-  scheme: Scheme;
-  background: Background;
-}) {
+function Swatches({ scheme, background }: { scheme: Scheme; background: Background }) {
   return (
     <ul className={styles.swatches}>
       {SWATCHES.map(([group, label]) => {
         const a = attrs(scheme, group);
-        const colour =
-          group === "Normal" ? surface(scheme, background) : (a.bg ?? a.fg);
+        const colour = group === "Normal" ? surface(scheme, background) : (a.bg ?? a.fg);
         if (!colour) return null;
         return (
           <li key={group} className={styles.swatch}>
-            <span
-              className={styles.chip}
-              style={{ background: colour }}
-              aria-hidden="true"
-            />
+            <span className={styles.chip} style={{ background: colour }} aria-hidden="true" />
             <span className={styles.swatchLabel}>{label}</span>
             <code className={styles.swatchHex}>{colour}</code>
           </li>
@@ -286,13 +266,7 @@ function Swatches({
   );
 }
 
-function ThemeCard({
-  meta,
-  background,
-}: {
-  meta: ThemeMeta;
-  background: Background;
-}) {
+function ThemeCard({ meta, background }: { meta: ThemeMeta; background: Background }) {
   const scheme = data[meta.name]?.[meta.darkOnly ? "dark" : background];
   if (!scheme) return null;
 
@@ -306,24 +280,14 @@ function ThemeCard({
         <div className={styles.chips}>
           <span className={styles.badge}>{meta.technique}</span>
           {meta.darkOnly && <span className={styles.badgeMuted}>dark only</span>}
-          {meta.transparent && (
-            <span className={styles.badgeMuted}>transparent bg</span>
-          )}
+          {meta.transparent && <span className={styles.badgeMuted}>transparent bg</span>}
         </div>
       </header>
-      <Buffer
-        scheme={scheme}
-        background={meta.darkOnly ? "dark" : background}
-      />
-      <Swatches
-        scheme={scheme}
-        background={meta.darkOnly ? "dark" : background}
-      />
+      <Buffer scheme={scheme} background={meta.darkOnly ? "dark" : background} />
+      <Swatches scheme={scheme} background={meta.darkOnly ? "dark" : background} />
       <footer className={styles.cardFooter}>
         <code>:colorscheme {meta.name}</code>
-        <a
-          href={`https://github.com/natebass/QDtb/blob/master/colors/${meta.name}.lua`}
-        >
+        <a href={`https://github.com/natebass/QDtb/blob/master/colors/${meta.name}.lua`}>
           colors/{meta.name}.lua
         </a>
       </footer>

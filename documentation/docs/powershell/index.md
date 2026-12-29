@@ -12,16 +12,16 @@ holds two profiles, two settings files, a test runner, and six modules. It is
 run on Linux Mint through `pwsh`, reachable from Fish with the
 [`` ` `` abbreviation](/docs/fish/abbreviations#the-rest).
 
-| Path | What it is |
-|---|---|
-| `Microsoft.PowerShell_profile.ps1` | The interactive profile |
-| `Microsoft.VSCode_profile.ps1` | Loaded instead, inside the VS Code terminal |
-| `powershell.config.json` | One setting: the execution policy |
-| `PSScriptAnalyzerSettings.psd1` | Lint rules — see [Testing](/docs/powershell/testing#psscriptanalyzer) |
-| `Invoke-Tests.ps1` | Runs every suite and checks it left nothing behind |
-| `Modules/` | Six modules — see [Modules](/docs/powershell/modules) |
-| `Tests/TestSandbox.psm1` | The shared sandbox the suites work inside |
-| `Scripts/` | Loose scripts, run by hand rather than imported |
+| Path                               | What it is                                                            |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `Microsoft.PowerShell_profile.ps1` | The interactive profile                                               |
+| `Microsoft.VSCode_profile.ps1`     | Loaded instead, inside the VS Code terminal                           |
+| `powershell.config.json`           | One setting: the execution policy                                     |
+| `PSScriptAnalyzerSettings.psd1`    | Lint rules — see [Testing](/docs/powershell/testing#psscriptanalyzer) |
+| `Invoke-Tests.ps1`                 | Runs every suite and checks it left nothing behind                    |
+| `Modules/`                         | Six modules — see [Modules](/docs/powershell/modules)                 |
+| `Tests/TestSandbox.psm1`           | The shared sandbox the suites work inside                             |
+| `Scripts/`                         | Loose scripts, run by hand rather than imported                       |
 
 Where PowerShell looks for all of this on Linux is a subject of its own:
 [XDG paths](/docs/powershell/xdg-setup).

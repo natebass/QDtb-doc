@@ -34,13 +34,13 @@ It runs in three passes:
 3. **Apply.** Defaults `PGHOST` to `localhost` and `PGPORT` to `5432` when
    left blank, then exports all five with `set -gx`.
 
-| Variable | Read by | Default if blank |
-|---|---|---|
-| `PGUSER` | every libpq client | — |
-| `PGPASSWORD` | every libpq client | — |
-| `PGDATABASE` | every libpq client | — |
-| `PGHOST` | every libpq client | `localhost` |
-| `PGPORT` | every libpq client | `5432` |
+| Variable     | Read by            | Default if blank |
+| ------------ | ------------------ | ---------------- |
+| `PGUSER`     | every libpq client | —                |
+| `PGPASSWORD` | every libpq client | —                |
+| `PGDATABASE` | every libpq client | —                |
+| `PGHOST`     | every libpq client | `localhost`      |
+| `PGPORT`     | every libpq client | `5432`           |
 
 :::warning[Source it, do not run it]
 ```bash
@@ -50,7 +50,7 @@ source fish/scripts/pgvariables.fish
 
 The shebang at the top (`#!/usr/bin/env fish`) makes the file look runnable,
 but `set -gx` sets variables in the shell that executes it. Running it starts
-a *child* shell, which exits immediately and takes the variables with it. Only
+a _child_ shell, which exits immediately and takes the variables with it. Only
 `source` affects the shell you are sitting in.
 :::
 
@@ -68,10 +68,10 @@ There is a PowerShell counterpart to this script,
 
 ## Adding a script
 
-Anything that should be a *command* belongs in
+Anything that should be a _command_ belongs in
 [`fish/functions/`](/docs/fish/functions), one function per file named after it — Fish
 autoloads those, so they cost nothing until called.
 
 `fish/scripts/` is for the other case: something you want to keep with the
-configuration, run occasionally, and deliberately *not* have loaded into every
+configuration, run occasionally, and deliberately _not_ have loaded into every
 shell.

@@ -84,39 +84,39 @@ Three aliases cover what you type most: `ccadd`, `ccq` and `ccrun`.
 
 ## The files
 
-| File | Lines | Holds |
-|---|---|---|
-| `Functions/Private/Store.ps1` | 324 | Paths, config and state on disk, job read/write, ids, timestamps, history |
-| `Functions/Private/Runner.ps1` | 451 | Process invocation, quota and auth detection, the lock |
-| `Functions/Private/Schedule.ps1` | 221 | The cron parser, interval parsing, next-run arithmetic |
-| `Functions/Private/Log.ps1` | 126 | Logging, rotation, desktop notifications |
-| `Functions/Public/Queue.ps1` | 567 | `Add-`, `Get-`, `Set-`, `Remove-`, `Clear-`, `Get-…Log` |
-| `Functions/Public/Worker.ps1` | 370 | `Invoke-…Queue`, `Start-…Worker`, `Get-…Status`, stale-job recovery |
-| `Functions/Public/Install.ps1` | 385 | The crontab block and the systemd unit |
-| `Functions/Public/Configuration.ps1` | 120 | `Get-`/`Set-ClaudeCronConfig` |
-| `Functions/Public/Quota.ps1` | 91 | `Get-`/`Set-`/`Clear-ClaudeCronQuota` |
-| `Functions/Public/Aliases.ps1` | 5 | `ccadd`, `ccq`, `ccrun` |
+| File                                 | Lines | Holds                                                                     |
+| ------------------------------------ | ----- | ------------------------------------------------------------------------- |
+| `Functions/Private/Store.ps1`        | 324   | Paths, config and state on disk, job read/write, ids, timestamps, history |
+| `Functions/Private/Runner.ps1`       | 451   | Process invocation, quota and auth detection, the lock                    |
+| `Functions/Private/Schedule.ps1`     | 221   | The cron parser, interval parsing, next-run arithmetic                    |
+| `Functions/Private/Log.ps1`          | 126   | Logging, rotation, desktop notifications                                  |
+| `Functions/Public/Queue.ps1`         | 567   | `Add-`, `Get-`, `Set-`, `Remove-`, `Clear-`, `Get-…Log`                   |
+| `Functions/Public/Worker.ps1`        | 370   | `Invoke-…Queue`, `Start-…Worker`, `Get-…Status`, stale-job recovery       |
+| `Functions/Public/Install.ps1`       | 385   | The crontab block and the systemd unit                                    |
+| `Functions/Public/Configuration.ps1` | 120   | `Get-`/`Set-ClaudeCronConfig`                                             |
+| `Functions/Public/Quota.ps1`         | 91    | `Get-`/`Set-`/`Clear-ClaudeCronQuota`                                     |
+| `Functions/Public/Aliases.ps1`       | 5     | `ccadd`, `ccq`, `ccrun`                                                   |
 
 ## Command reference
 
-| Command | What it does |
-|---|---|
-| `Add-ClaudeCronPrompt` | Queue a Claude prompt. `-At`, `-Every`, `-Cron`, `-Model`, `-WorkingDirectory`, `-Priority`, `-MaxRuns`, `-ClaudeArgs` |
-| `Add-ClaudeCronCommand` | Queue a shell command. Same switches, plus `-Shell pwsh\|sh` |
-| `Get-ClaudeCronJob` | List jobs. Filter by name or id, `-Status`, `-Due` |
-| `Set-ClaudeCronJob` | Change a job in place: reschedule, re-prioritise, `-Enable`, `-Disable` |
-| `Remove-ClaudeCronJob` | Delete a job and its log |
-| `Clear-ClaudeCronQueue` | Drop finished jobs, or `-All` |
-| `Get-ClaudeCronLog` | A job's captured output, or the module log with no argument. `-Tail`, `-Wait` |
-| `Invoke-ClaudeCronQueue` | Run everything due. `-Limit`, `-Identity`, `-Force` |
-| `Start-ClaudeCronWorker` | Poll in the foreground until Ctrl+C |
-| `Get-ClaudeCronStatus` | Counts by state, quota block, next run, installed schedulers |
-| `Get-`/`Set-`/`Clear-ClaudeCronQuota` | Inspect, set or lift the quota pause |
-| `Get-`/`Set-ClaudeCronConfig` | Read and write settings |
-| `Install-`/`Uninstall-ClaudeCronSchedule` | The crontab entry |
-| `Install-`/`Uninstall-ClaudeCronTimer` | The systemd user timer |
-| `Get-ClaudeCronSchedule` | Which schedulers are installed |
-| `Get-ClaudeCronDrainCommand` | The exact command line a scheduler should run |
+| Command                                   | What it does                                                                                                           |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `Add-ClaudeCronPrompt`                    | Queue a Claude prompt. `-At`, `-Every`, `-Cron`, `-Model`, `-WorkingDirectory`, `-Priority`, `-MaxRuns`, `-ClaudeArgs` |
+| `Add-ClaudeCronCommand`                   | Queue a shell command. Same switches, plus `-Shell pwsh\|sh`                                                           |
+| `Get-ClaudeCronJob`                       | List jobs. Filter by name or id, `-Status`, `-Due`                                                                     |
+| `Set-ClaudeCronJob`                       | Change a job in place: reschedule, re-prioritise, `-Enable`, `-Disable`                                                |
+| `Remove-ClaudeCronJob`                    | Delete a job and its log                                                                                               |
+| `Clear-ClaudeCronQueue`                   | Drop finished jobs, or `-All`                                                                                          |
+| `Get-ClaudeCronLog`                       | A job's captured output, or the module log with no argument. `-Tail`, `-Wait`                                          |
+| `Invoke-ClaudeCronQueue`                  | Run everything due. `-Limit`, `-Identity`, `-Force`                                                                    |
+| `Start-ClaudeCronWorker`                  | Poll in the foreground until Ctrl+C                                                                                    |
+| `Get-ClaudeCronStatus`                    | Counts by state, quota block, next run, installed schedulers                                                           |
+| `Get-`/`Set-`/`Clear-ClaudeCronQuota`     | Inspect, set or lift the quota pause                                                                                   |
+| `Get-`/`Set-ClaudeCronConfig`             | Read and write settings                                                                                                |
+| `Install-`/`Uninstall-ClaudeCronSchedule` | The crontab entry                                                                                                      |
+| `Install-`/`Uninstall-ClaudeCronTimer`    | The systemd user timer                                                                                                 |
+| `Get-ClaudeCronSchedule`                  | Which schedulers are installed                                                                                         |
+| `Get-ClaudeCronDrainCommand`              | The exact command line a scheduler should run                                                                          |
 
 Everything that changes state supports `-WhatIf`, including both installers —
 use it to see the crontab block or unit file before writing it.
@@ -125,18 +125,18 @@ use it to see the crontab block or unit file before writing it.
 
 `Set-ClaudeCronConfig` writes `~/.config/claude-cron/config.json`.
 
-| Setting | Default | Notes |
-|---|---|---|
-| `ClaudeCommand` | `claude` | Make this absolute for scheduled runs |
-| `DefaultClaudeArgs` | `--print --permission-mode auto` | What makes an unattended run possible |
-| `DefaultModel` | *(empty)* | Passed as `--model` when set |
-| `DefaultWorkingDirectory` | `~/Desktop` | Per-job `-WorkingDirectory` overrides it |
-| `PollSeconds` | `300` | How often `Start-ClaudeCronWorker` drains |
-| `QuotaResetHours` | `5` | Fallback pause when the CLI reports no reset time |
-| `MaxAttempts` | `3` | Retries before a job is `Failed` |
-| `JobTimeoutMinutes` | `60` | Longer runs are killed and recorded as exit 124 |
-| `NotifyCommand` | *(empty)* | e.g. `notify-send "{title}" "{message}"` |
-| `MaxLogSizeMB` | `5` | `claude-cron.log` rotates past this; `0` disables |
+| Setting                   | Default                          | Notes                                             |
+| ------------------------- | -------------------------------- | ------------------------------------------------- |
+| `ClaudeCommand`           | `claude`                         | Make this absolute for scheduled runs             |
+| `DefaultClaudeArgs`       | `--print --permission-mode auto` | What makes an unattended run possible             |
+| `DefaultModel`            | _(empty)_                        | Passed as `--model` when set                      |
+| `DefaultWorkingDirectory` | `~/Desktop`                      | Per-job `-WorkingDirectory` overrides it          |
+| `PollSeconds`             | `300`                            | How often `Start-ClaudeCronWorker` drains         |
+| `QuotaResetHours`         | `5`                              | Fallback pause when the CLI reports no reset time |
+| `MaxAttempts`             | `3`                              | Retries before a job is `Failed`                  |
+| `JobTimeoutMinutes`       | `60`                             | Longer runs are killed and recorded as exit 124   |
+| `NotifyCommand`           | _(empty)_                        | e.g. `notify-send "{title}" "{message}"`          |
+| `MaxLogSizeMB`            | `5`                              | `claude-cron.log` rotates past this; `0` disables |
 
 `{title}` and `{message}` are handed to the shell **as arguments** rather than
 pasted into the command, so a job name containing `$(...)`, backticks or `&`
@@ -207,11 +207,11 @@ tries again, which picks the queue back up on its own once you have logged in.
 Pick one. Running cron **and** the systemd timer means they fight over the
 lock and log a lot of "another worker holds the lock".
 
-| Option | Command | Best for |
-|---|---|---|
-| crontab | `Install-ClaudeCronSchedule -Cron '*/10 * * * *'` | A machine that is always on |
-| systemd user timer | `Install-ClaudeCronTimer -OnCalendar '*:0/10'` | **Recommended** — `Persistent=true` catches up after a suspend |
-| A worker you watch | `Start-ClaudeCronWorker -PollSeconds 120` | Setting up, or a supervised session |
+| Option             | Command                                           | Best for                                                       |
+| ------------------ | ------------------------------------------------- | -------------------------------------------------------------- |
+| crontab            | `Install-ClaudeCronSchedule -Cron '*/10 * * * *'` | A machine that is always on                                    |
+| systemd user timer | `Install-ClaudeCronTimer -OnCalendar '*:0/10'`    | **Recommended** — `Persistent=true` catches up after a suspend |
+| A worker you watch | `Start-ClaudeCronWorker -PollSeconds 120`         | Setting up, or a supervised session                            |
 
 The crontab installer only ever touches the lines between its own markers, and
 if `crontab -l` fails for any reason other than "no crontab for \<user\>", the

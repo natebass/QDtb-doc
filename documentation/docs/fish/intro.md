@@ -12,13 +12,13 @@ The Fish configuration lives in
 installed by pointing `~/.config/fish` at it. Five directories, twenty files,
 and one idea running through all of them: **one key per action**.
 
-| Directory | Files | What it holds |
-|---|---|---|
-| [`conf.d/`](/docs/fish/startup) | 5 | Everything that runs at startup, in filename order |
-| [`functions/`](/docs/fish/functions) | 8 | The prompt, the window title, and five commands |
-| [`completions/`](/docs/fish/completions) | 5 | Hand-written completions for tools that ship none |
-| [`scripts/`](/docs/fish/scripts) | 1 | Scripts meant to be sourced by hand |
-| `config.fish` | 1 | An ASCII fish. Nothing else |
+| Directory                                | Files | What it holds                                      |
+| ---------------------------------------- | ----- | -------------------------------------------------- |
+| [`conf.d/`](/docs/fish/startup)          | 5     | Everything that runs at startup, in filename order |
+| [`functions/`](/docs/fish/functions)     | 8     | The prompt, the window title, and five commands    |
+| [`completions/`](/docs/fish/completions) | 5     | Hand-written completions for tools that ship none  |
+| [`scripts/`](/docs/fish/scripts)         | 1     | Scripts meant to be sourced by hand                |
+| `config.fish`                            | 1     | An ASCII fish. Nothing else                        |
 
 ## Load order
 
@@ -77,17 +77,17 @@ Startup is guarded where it can be, but the abbreviations are not: an
 abbreviation expands to whatever it expands to, and if the tool is missing you
 find out when you press Enter.
 
-| Tool | Used by | Guarded? |
-|---|---|---|
-| [Homebrew](https://brew.sh) | `conf.d/00-brew.fish` | yes — `test -d` |
-| [zoxide](https://github.com/ajeetdsouza/zoxide) | `conf.d/99-zoxide.fish`, `f`, six abbreviations | yes at startup, no in the abbreviations |
-| [Vite+](https://viteplus.dev) | `conf.d/20-vite-plus.fish` | **no** — see [Startup](/docs/fish/startup#vite) |
-| Emacs | `conf.d/10-env.fish` — `$EDITOR` is `emacsclient` | no |
-| [eza](https://github.com/eza-community/eza) | `f`, four abbreviations | no |
-| `fdfind` | fourteen abbreviations | no |
-| Node, `python`/`python3` | the prompt's runtime badges | yes — `type -q` |
-| git | the prompt, the title, `gitq`, eleven abbreviations | mostly |
-| pnpm, uv, ruff, fzf, rg, jq, lazygit, tmux, openssl | abbreviations | no |
+| Tool                                                | Used by                                             | Guarded?                                        |
+| --------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------- |
+| [Homebrew](https://brew.sh)                         | `conf.d/00-brew.fish`                               | yes — `test -d`                                 |
+| [zoxide](https://github.com/ajeetdsouza/zoxide)     | `conf.d/99-zoxide.fish`, `f`, six abbreviations     | yes at startup, no in the abbreviations         |
+| [Vite+](https://viteplus.dev)                       | `conf.d/20-vite-plus.fish`                          | **no** — see [Startup](/docs/fish/startup#vite) |
+| Emacs                                               | `conf.d/10-env.fish` — `$EDITOR` is `emacsclient`   | no                                              |
+| [eza](https://github.com/eza-community/eza)         | `f`, four abbreviations                             | no                                              |
+| `fdfind`                                            | fourteen abbreviations                              | no                                              |
+| Node, `python`/`python3`                            | the prompt's runtime badges                         | yes — `type -q`                                 |
+| git                                                 | the prompt, the title, `gitq`, eleven abbreviations | mostly                                          |
+| pnpm, uv, ruff, fzf, rg, jq, lazygit, tmux, openssl | abbreviations                                       | no                                              |
 
 ## Where to go next
 

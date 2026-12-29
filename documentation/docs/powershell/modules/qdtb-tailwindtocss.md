@@ -20,12 +20,12 @@ Convert-TailwindToCSS -TailwindContent 'md:hover:text-red-500 pt-4' -ClassName '
 
 ```css
 @media (min-width: 768px) {
-    .my-button:hover {
-        color: #ef4444;
-    }
+  .my-button:hover {
+    color: #ef4444;
+  }
 }
 .my-button {
-    padding-top: 1rem;
+  padding-top: 1rem;
 }
 ```
 
@@ -37,10 +37,10 @@ project into a stylesheet that does not use Tailwind.
 
 ## `Convert-TailwindToCSS`
 
-| Parameter | Required | Default | Notes |
-|---|---|---|---|
-| `-TailwindContent` | yes | — | Space-separated class names. Accepts pipeline input |
-| `-ClassName` | no | `a` | The selector the rules hang off |
+| Parameter          | Required | Default | Notes                                               |
+| ------------------ | -------- | ------- | --------------------------------------------------- |
+| `-TailwindContent` | yes      | —       | Space-separated class names. Accepts pipeline input |
+| `-ClassName`       | no       | `a`     | The selector the rules hang off                     |
 
 What it handles:
 

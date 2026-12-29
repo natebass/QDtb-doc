@@ -13,14 +13,14 @@ They are on `$env:PSModulePath` already — the
 [profile prepends the directory](/docs/powershell#the-module-path) — so
 `Import-Module <name>` works with no install step.
 
-| Module | Version | What it is for |
-|---|---|---|
-| [ClaudeCron](/docs/powershell/modules/claude-cron) | 1.1.0 | Queue Claude prompts and shell commands, and run them on a schedule or when quota returns |
-| [QDtb.Utility](/docs/powershell/modules/qdtb-utility) | 1.0.0 | Git repository housekeeping, a rainbow prompt, and image conversion |
-| [QDtb.TailwindToCSS](/docs/powershell/modules/qdtb-tailwindtocss) | 0.0.1 | Turn a string of Tailwind classes into plain CSS |
-| [QDtb.SvgToReact](/docs/powershell/modules/qdtb-svgtoreact) | 0.0.1 | Turn a folder of SVGs into typed React components |
-| [PodcastDownload](/docs/powershell/modules/podcast-download) | 0.0.1 | Download episodes from an RSS file |
-| [DocumentationStation](/docs/powershell/modules/documentation-station) | 0.0.1 | A stub |
+| Module                                                                 | Version | What it is for                                                                            |
+| ---------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| [ClaudeCron](/docs/powershell/modules/claude-cron)                     | 1.1.0   | Queue Claude prompts and shell commands, and run them on a schedule or when quota returns |
+| [QDtb.Utility](/docs/powershell/modules/qdtb-utility)                  | 1.0.0   | Git repository housekeeping, a rainbow prompt, and image conversion                       |
+| [QDtb.TailwindToCSS](/docs/powershell/modules/qdtb-tailwindtocss)      | 0.0.1   | Turn a string of Tailwind classes into plain CSS                                          |
+| [QDtb.SvgToReact](/docs/powershell/modules/qdtb-svgtoreact)            | 0.0.1   | Turn a folder of SVGs into typed React components                                         |
+| [PodcastDownload](/docs/powershell/modules/podcast-download)           | 0.0.1   | Download episodes from an RSS file                                                        |
+| [DocumentationStation](/docs/powershell/modules/documentation-station) | 0.0.1   | A stub                                                                                    |
 
 ## The shape they share
 

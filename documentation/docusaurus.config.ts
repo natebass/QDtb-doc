@@ -174,15 +174,7 @@ const config: Config = {
       // prism-react-renderer bundles json/yaml/typescript but not these.
       // `powershell` in particular is used by docs/powershell/* and was
       // rendering unhighlighted.
-      additionalLanguages: [
-        "lua",
-        "bash",
-        "json",
-        "powershell",
-        "vim",
-        "toml",
-        "diff",
-      ],
+      additionalLanguages: ["lua", "bash", "json", "powershell", "vim", "toml", "diff"],
     },
   } satisfies Preset.ThemeConfig,
 };

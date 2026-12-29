@@ -21,8 +21,7 @@ export default function NotFoundContent({ className }: Props): ReactNode {
 
       <p className={styles.description}>
         <Translate id="theme.NotFound.p1">
-          The requested module or resource could not be found in the current
-          environment.
+          The requested module or resource could not be found in the current environment.
         </Translate>
       </p>
 
@@ -32,9 +31,7 @@ export default function NotFoundContent({ className }: Props): ReactNode {
           <span>nvim --cmd "edit {location.pathname}"</span>
         </div>
         <div className={styles.terminalLine}>
-          <span className={styles.errorText}>
-            E484: Can't open file "{location.pathname}"
-          </span>
+          <span className={styles.errorText}>E484: Can't open file "{location.pathname}"</span>
         </div>
         <div className={styles.terminalLine}>
           <span className={styles.errorText}>
@@ -47,10 +44,7 @@ export default function NotFoundContent({ className }: Props): ReactNode {
         <Link to="/" className={clsx(styles.button, styles.primaryButton)}>
           Go Back Home
         </Link>
-        <Link
-          to="/docs"
-          className={clsx(styles.button, styles.secondaryButton)}
-        >
+        <Link to="/docs" className={clsx(styles.button, styles.secondaryButton)}>
           View Documentation
         </Link>
       </div>

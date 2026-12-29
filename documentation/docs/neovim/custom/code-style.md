@@ -11,12 +11,12 @@ Three files under
 [`lua/plugins/code_style/`](/docs/reference/lua/plugins/code_style/init), plus the
 six files in `after/ftplugin/` that finish the job.
 
-| File | Job |
-|---|---|
-| `init.lua` | Requires the other two — the whole plugin is two `require`s |
-| `all.lua` | Filetype autocommands that apply everywhere |
-| `lua.lua` | The lua_ls server configuration |
-| `after/ftplugin/*.lua` | Per-filetype indentation and rulers |
+| File                   | Job                                                         |
+| ---------------------- | ----------------------------------------------------------- |
+| `init.lua`             | Requires the other two — the whole plugin is two `require`s |
+| `all.lua`              | Filetype autocommands that apply everywhere                 |
+| `lua.lua`              | The lua_ls server configuration                             |
+| `after/ftplugin/*.lua` | Per-filetype indentation and rulers                         |
 
 `after/plugin/other.lua` requires `plugins.code_style`, and the autocommands
 install themselves as a side effect.
@@ -40,7 +40,7 @@ passing through.
 
 **Relationship.** This is the same set of filetypes
 [`fold_this`](/docs/neovim/custom/fold-this#how-the-fold-method-is-chosen) will find a parser for,
-so these are also the buffers that get tree-sitter *folding* rather than indent
+so these are also the buffers that get tree-sitter _folding_ rather than indent
 folding. The two are independent mechanisms that happen to agree.
 
 `queries/tsx/highlights.scm` layers on top of this for TSX — see
@@ -67,7 +67,7 @@ because `'formatoptions'` is buffer-local and almost every bundled ftplugin
 sets it. Setting it globally at startup would be overwritten by the first
 ftplugin to load.
 
-**Caveat.** `pattern = "*"` runs this on every buffer, and it runs *after* the
+**Caveat.** `pattern = "*"` runs this on every buffer, and it runs _after_ the
 bundled ftplugin, which is exactly what makes it stick.
 
 ### What is commented out
@@ -130,7 +130,7 @@ A comment in the file says it:
 
 [lazydev](/docs/neovim/general#lsp-support) injects the Neovim API types into
 the workspace on demand, and declaring them here as well would fight it. The
-`vim`, `MiniFiles`, `MiniPick` and `MiniExtra` globals *are* declared — but in
+`vim`, `MiniFiles`, `MiniPick` and `MiniExtra` globals _are_ declared — but in
 [`.luarc.json`](/docs/neovim/general#supporting-files), which is the file
 lua_ls reads for project-level settings.
 
@@ -140,14 +140,14 @@ The global default is
 [tabs, four wide](/docs/neovim/options#indentation).
 Every web filetype overrides it, in `after/ftplugin/`:
 
-| File | `expandtab` | Widths | `colorcolumn` |
-|---|---|---|---|
-| `javascript.lua` | `true` | 2 | `"80"` |
-| `javascriptreact.lua` | `true` | 2 | `"80"` |
-| `typescript.lua` | `true` | 2 | `"80"` |
-| `typescriptreact.lua` | `true` | 2 | `"80"` |
-| `markdown.lua` | `true` | 2 | — |
-| `mdx.lua` | `true` | 2 | — |
+| File                  | `expandtab` | Widths | `colorcolumn` |
+| --------------------- | ----------- | ------ | ------------- |
+| `javascript.lua`      | `true`      | 2      | `"80"`        |
+| `javascriptreact.lua` | `true`      | 2      | `"80"`        |
+| `typescript.lua`      | `true`      | 2      | `"80"`        |
+| `typescriptreact.lua` | `true`      | 2      | `"80"`        |
+| `markdown.lua`        | `true`      | 2      | —             |
+| `mdx.lua`             | `true`      | 2      | —             |
 
 Each file is four or five lines of `vim.opt_local`:
 
@@ -180,7 +180,7 @@ marks Prettier's `printWidth`.
 
 ### Why `after/ftplugin/` and not a `FileType` autocommand
 
-`after/ftplugin/<ft>.lua` is sourced *after* the bundled `ftplugin/<ft>.vim`
+`after/ftplugin/<ft>.lua` is sourced _after_ the bundled `ftplugin/<ft>.vim`
 for the same filetype, which is the only ordering that guarantees these
 overrides are not undone. Neovim ships ftplugins for JavaScript, TypeScript
 and Markdown, and each sets some of these same options.
@@ -201,8 +201,8 @@ detected, that is what [`ftdetect/`](/docs/neovim/general#ftdetect) is for.
 
 ### Formatting keys
 
-| Key | Action |
-|---|---|
-| `<leader>a` | `npx prettier --write %` on the current file, in the background |
+| Key         | Action                                                                             |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `<leader>a` | `npx prettier --write %` on the current file, in the background                    |
 | `<leader>w` | [stylua](/docs/neovim/custom#the-rest-of-luapluginsqdtb) on the current Lua buffer |
-| `<leader>m` | `=ip` — reindent the current paragraph with Vim's own indenter |
+| `<leader>m` | `=ip` — reindent the current paragraph with Vim's own indenter                     |

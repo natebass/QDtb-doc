@@ -41,9 +41,8 @@ const plugins = [
     description: (
       <>
         <b>Shout out to open-source plugins</b> like{" "}
-        <Link to="https://github.com/echasnovski/mini.nvim">mini.nvim</Link>.
-        For every file in the configuration, check out{" "}
-        <Link to="/docs/reference">the Lua reference</Link>.
+        <Link to="https://github.com/echasnovski/mini.nvim">mini.nvim</Link>. For every file in the
+        configuration, check out <Link to="/docs/reference">the Lua reference</Link>.
       </>
     ),
     selectable: false,
@@ -77,8 +76,7 @@ const featureCategories = [
       },
       {
         title: "Git Integration",
-        description:
-          "Real-time hunk tracking and Git interface via Gitsigns and Fugitive.",
+        description: "Real-time hunk tracking and Git interface via Gitsigns and Fugitive.",
       },
     ],
   },
@@ -88,28 +86,23 @@ const featureCategories = [
     features: [
       {
         title: "Colorscheme Cycler",
-        description:
-          "Lua module to rotate through installed themes with on-screen notifications.",
+        description: "Lua module to rotate through installed themes with on-screen notifications.",
       },
       {
         title: "Seasonal Hues",
-        description:
-          "Dynamic palette shifting based on the current season or time of day.",
+        description: "Dynamic palette shifting based on the current season or time of day.",
       },
       {
         title: "Theme Previews",
-        description:
-          "Interactive UI for previewing mini.hues variations before applying them.",
+        description: "Interactive UI for previewing mini.hues variations before applying them.",
       },
       {
         title: "Cursor Animations",
-        description:
-          "Subtle feedback animations for mode changes and large cursor jumps.",
+        description: "Subtle feedback animations for mode changes and large cursor jumps.",
       },
       {
         title: "Smooth Scrolling",
-        description:
-          "Fluid window animations and scrolling provided by mini.animate.",
+        description: "Fluid window animations and scrolling provided by mini.animate.",
       },
     ],
   },
@@ -125,18 +118,15 @@ const featureCategories = [
       },
       {
         title: "Hardcoded Shortcuts",
-        description:
-          "Environment-specific keybindings for internal project paths and tools.",
+        description: "Environment-specific keybindings for internal project paths and tools.",
       },
       {
         title: "Workspace Switching",
-        description:
-          "Automatic UI reconfiguration based on active repository branch or path.",
+        description: "Automatic UI reconfiguration based on active repository branch or path.",
       },
       {
         title: "Experimental Hacks",
-        description:
-          "Unstable Lua snippets for testing bleeding-edge Neovim features.",
+        description: "Unstable Lua snippets for testing bleeding-edge Neovim features.",
       },
     ],
   },
@@ -158,10 +148,7 @@ function PluginCard({
 }) {
   const cardContent = (
     <div
-      className={clsx(
-        styles.PluginCard,
-        !selectable && styles.PluginCardStatic,
-      )}
+      className={clsx(styles.PluginCard, !selectable && styles.PluginCardStatic)}
       style={{
         padding: "28px",
         borderRadius: "14px",
@@ -171,9 +158,7 @@ function PluginCard({
         cursor: selectable ? "pointer" : "default",
       }}
     >
-      {emoji && (
-        <div style={{ fontSize: "2rem", marginBottom: "12px" }}>{emoji}</div>
-      )}
+      {emoji && <div style={{ fontSize: "2rem", marginBottom: "12px" }}>{emoji}</div>}
       {title && (
         <h3
           style={{
@@ -225,9 +210,7 @@ function HomepageHeader() {
           <Heading as="h1" className="hero__title">
             Neovim + PowerShell + Fish
           </Heading>
-          <p className="hero__subtitle">
-            Vim configuration with extra shell goodies.
-          </p>
+          <p className="hero__subtitle">Vim configuration with extra shell goodies.</p>
           <div className={styles.buttons}>
             <Link
               className="button button--secondary button--lg"
@@ -270,10 +253,7 @@ function HomepageHeader() {
 
 export default function Home(): ReactNode {
   return (
-    <Layout
-      title="Home"
-      description="Complete documentation for the QDtb Neovim configuration"
-    >
+    <Layout title="Home" description="Complete documentation for the QDtb Neovim configuration">
       <HomepageHeader />
       <main>
         <section style={{ padding: "64px 0" }}>
@@ -324,9 +304,7 @@ export default function Home(): ReactNode {
             <div style={{ margin: "0 auto" }}>
               {featureCategories.map((category) => (
                 <div key={category.grade} className={styles.FeatureSection}>
-                  <div className={styles.CategoryTitle}>
-                    {category.categoryTitle}
-                  </div>
+                  <div className={styles.CategoryTitle}>{category.categoryTitle}</div>
                   <div className={styles.FeatureGrid}>
                     {category.features.map((feature, idx) => (
                       <div key={idx} className={styles.FeatureItem}>

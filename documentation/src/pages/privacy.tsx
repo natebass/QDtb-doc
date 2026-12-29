@@ -22,8 +22,8 @@ export default function Privacy(): ReactNode {
             Scope
           </Heading>
           <p>
-            This policy covers my custom code including but not limited to the
-            Neovim plugins and PowerShell modules
+            This policy covers my custom code including but not limited to the Neovim plugins and
+            PowerShell modules
           </p>
         </section>
 
@@ -32,15 +32,11 @@ export default function Privacy(): ReactNode {
             What the QDtb code collects
           </Heading>
           <p>
-            Nothing. The QDtb Neovim plugins and PowerShell modules contain no
-            analytics, telemetry, crash reporting, or usage tracking. They do
-            not create accounts, and they do not send your code, keystrokes,
-            file names, shell history, or machine identifiers anywhere.
+            Nothing. The QDtb Neovim plugins and PowerShell modules contain no analytics, telemetry,
+            crash reporting, or usage tracking. They do not create accounts, and they do not send
+            your code, keystrokes, file names, shell history, or machine identifiers anywhere.
           </p>
-          <p>
-            Any data these plugins and modules read or write stays on your own
-            machine.
-          </p>
+          <p>Any data these plugins and modules read or write stays on your own machine.</p>
         </section>
 
         <section className={styles.section}>
@@ -48,8 +44,8 @@ export default function Privacy(): ReactNode {
             Network access
           </Heading>
           <p>
-            The QDtb code makes network requests for installing Neovim plugins
-            from GitHub and Emacs from Melpa.
+            The QDtb code makes network requests for installing Neovim plugins from GitHub and Emacs
+            from Melpa.
           </p>
         </section>
 
@@ -60,8 +56,7 @@ export default function Privacy(): ReactNode {
           <p>Known third-party libraries that collect data are:</p>
           <ul>
             <li>
-              <b>WakaTime</b> — records coding activity and sends it to
-              WakaTime's servers. See the{" "}
+              <b>WakaTime</b> — records coding activity and sends it to WakaTime's servers. See the{" "}
               <a
                 href="https://wakatime.com/legal/privacy-policy"
                 target="_blank"
@@ -72,8 +67,8 @@ export default function Privacy(): ReactNode {
               .
             </li>
             <li>
-              <b>GitHub Copilot for Vim and Neovim</b> — sends editor context to
-              GitHub/Microsoft to generate completions. See the{" "}
+              <b>GitHub Copilot for Vim and Neovim</b> — sends editor context to GitHub/Microsoft to
+              generate completions. See the{" "}
               <a
                 href="https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy"
                 target="_blank"
@@ -85,8 +80,8 @@ export default function Privacy(): ReactNode {
             </li>
           </ul>
           <p>
-            Other bundled plugins are not known to track users or collect data.
-            Remove the plugins you do not want before installing.
+            Other bundled plugins are not known to track users or collect data. Remove the plugins
+            you do not want before installing.
           </p>
         </section>
 
@@ -95,10 +90,9 @@ export default function Privacy(): ReactNode {
             The website
           </Heading>
           <p>
-            This site is a static Docusaurus build hosted on GitHub Pages. It
-            sets no tracking cookies and runs no analytics. Fonts are loaded
-            from Google Fonts, and GitHub Pages and Google may log requests
-            (including IP addresses) as part of serving the site.
+            This site is a static Docusaurus build hosted on GitHub Pages. It sets no tracking
+            cookies and runs no analytics. Fonts are loaded from Google Fonts, and GitHub Pages and
+            Google may log requests (including IP addresses) as part of serving the site.
           </p>
         </section>
 
@@ -107,8 +101,8 @@ export default function Privacy(): ReactNode {
             Changes
           </Heading>
           <p>
-            If this policy changes, the date at the top of this page changes
-            with it. The history is in the site's Git repository.
+            If this policy changes, the date at the top of this page changes with it. The history is
+            in the site's Git repository.
           </p>
         </section>
 
@@ -117,8 +111,7 @@ export default function Privacy(): ReactNode {
             Contact
           </Heading>
           <p>
-            Questions about this policy, or a privacy or security concern, can
-            go to{" "}
+            Questions about this policy, or a privacy or security concern, can go to{" "}
             <a href="mailto:nate.bass@outlook.com">nate.bass@outlook.com</a>.
           </p>
         </section>

@@ -71,7 +71,7 @@ one screen of code each; two are several hundred lines.
 
 :::info[Where these colours come from]
 Not from the hex values in the scheme files. `mini.hues` treats the background
-and foreground written in each file as *reference* colours and adjusts them
+and foreground written in each file as _reference_ colours and adjusts them
 when it builds the palette — `miniwinter` asks for `#cfd4e2` and Neovim renders
 `#d8d4cd`.
 
@@ -115,9 +115,9 @@ is `bg=15-3-225 and fg=85-2-270` — and note that the foreground hues are
 
 There are two ways to drive `mini.hues`, and this set uses both:
 
-| Pattern | Schemes | What it allows |
-|---|---|---|
-| `setup({ ... })` | `minisummer`, `miniwinter` | One call, done |
+| Pattern                                      | Schemes                                | What it allows                           |
+| -------------------------------------------- | -------------------------------------- | ---------------------------------------- |
+| `setup({ ... })`                             | `minisummer`, `miniwinter`             | One call, done                           |
 | `make_palette()` → tweak → `apply_palette()` | `miniautumn`, `minispring`, `minigrey` | Editing the palette before it is applied |
 
 The second exists for one reason: the `accent = "bg"` schemes need the accent
@@ -188,11 +188,11 @@ default colour scheme and states its goals up front:
 Everything is computed in Oklch through `mini.colors`, from three sets of
 hyperparameters:
 
-| Hyperparameter | Value | Meaning |
-|---|---|---|
-| Lightness `l` | `{ 5, 10, 20, 35 }` | float background, `Normal`, `CursorLine`, `Visual`/`Comment` |
-| Chroma `c` | `grey = 1`, `light = 10`, `dark = 15` | darker colours need more chroma to look different |
-| Hue `h` | grey 270, red 25, yellow 90, green 150, cyan 195, blue 240, magenta 330 | grey 270 is a "cold" UI grey; change it to 90 for warm, 180 for neutral cyan |
+| Hyperparameter | Value                                                                   | Meaning                                                                      |
+| -------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Lightness `l`  | `{ 5, 10, 20, 35 }`                                                     | float background, `Normal`, `CursorLine`, `Visual`/`Comment`                 |
+| Chroma `c`     | `grey = 1`, `light = 10`, `dark = 15`                                   | darker colours need more chroma to look different                            |
+| Hue `h`        | grey 270, red 25, yellow 90, green 150, cyan 195, blue 240, magenta 330 | grey 270 is a "cold" UI grey; change it to 90 for warm, 180 for neutral cyan |
 
 The light palette is the dark one mirrored: `convert(100 - l[n], ...)`.
 
@@ -238,10 +238,10 @@ do not, so it is the only scheme that fully discards what came before it.
 
 ## Switching themes
 
-| Key | What it opens |
-|---|---|
+| Key         | What it opens                                               |
+| ----------- | ----------------------------------------------------------- |
 | `<leader>p` | `MiniExtra.pickers.colorschemes` — live preview as you move |
-| `<leader>D` | `Telescope colorscheme` |
+| `<leader>D` | `Telescope colorscheme`                                     |
 
 Neither writes the choice down. Nothing in this configuration calls
 `:colorscheme` at startup, so Neovim's default is what you get after a restart

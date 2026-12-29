@@ -9,11 +9,11 @@ sidebar_position: 40
 
 Three files decide what is installed and when it runs:
 
-| File | Job |
-|---|---|
-| [`plugin/packages.lua`](/docs/reference/plugin/packages) | installs every plugin with `vim.pack`, and defers all but two |
-| [`after/plugin/mini.lua`](/docs/reference/after/plugin/mini) | sets up the mini.nvim modules |
-| [`after/plugin/other.lua`](/docs/reference/after/plugin/other) | loads the local plugins and configures Telescope |
+| File                                                           | Job                                                           |
+| -------------------------------------------------------------- | ------------------------------------------------------------- |
+| [`plugin/packages.lua`](/docs/reference/plugin/packages)       | installs every plugin with `vim.pack`, and defers all but two |
+| [`after/plugin/mini.lua`](/docs/reference/after/plugin/mini)   | sets up the mini.nvim modules                                 |
+| [`after/plugin/other.lua`](/docs/reference/after/plugin/other) | loads the local plugins and configures Telescope              |
 
 There is no plugin manager. `vim.pack` is Neovim's own, built in since 0.12,
 and the lockfile it writes — `nvim-pack-lock.json` — is committed.
@@ -73,13 +73,13 @@ it, and the handler `packadd`s that package — this time without the `!`, so th
 `plugin/` scripts run and the command comes into existence. Neovim then retries
 the command.
 
-| Package | Commands |
-|---|---|
-| `goyo.vim` | `Goyo` |
-| `limelight.vim` | `Limelight` |
-| `nerdtree` | `NERDTree`, `NERDTreeClose`, `NERDTreeCWD`, `NERDTreeExplore`, `NERDTreeFind`, `NERDTreeFocus`, `NERDTreeFromBookmark`, `NERDTreeMirror`, `NERDTreeRefreshRoot`, `NERDTreeToggle`, `NERDTreeToggleVCS`, `NERDTreeVCS` |
-| `true-zen.nvim` | `TZAtaraxis`, `TZFocus`, `TZMinimalist`, `TZNarrow` |
-| `vim-startify` | `SClose`, `SDelete`, `SLoad`, `SSave`, `Startify`, `StartifyDebug` |
+| Package         | Commands                                                                                                                                                                                                              |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `goyo.vim`      | `Goyo`                                                                                                                                                                                                                |
+| `limelight.vim` | `Limelight`                                                                                                                                                                                                           |
+| `nerdtree`      | `NERDTree`, `NERDTreeClose`, `NERDTreeCWD`, `NERDTreeExplore`, `NERDTreeFind`, `NERDTreeFocus`, `NERDTreeFromBookmark`, `NERDTreeMirror`, `NERDTreeRefreshRoot`, `NERDTreeToggle`, `NERDTreeToggleVCS`, `NERDTreeVCS` |
+| `true-zen.nvim` | `TZAtaraxis`, `TZFocus`, `TZMinimalist`, `TZNarrow`                                                                                                                                                                   |
+| `vim-startify`  | `SClose`, `SDelete`, `SLoad`, `SSave`, `Startify`, `StartifyDebug`                                                                                                                                                    |
 
 **Caveat.** The map has to be complete. A command that is not listed will not
 trigger the load, and will keep failing as unknown — which is why the NERDTree
@@ -97,21 +97,21 @@ Both autocommands use `once = true`, so they remove themselves.
 
 ### What each third-party plugin is for
 
-| Plugin | Role |
-|---|---|
-| [mini.nvim](https://github.com/echasnovski/mini.nvim) | The backbone — 23 modules, listed below |
-| [leap.nvim](https://codeberg.org/andyg/leap.nvim) | Two-character motion, bound to `s`, `S`, `gs`, `gS` |
-| [vim-startify](https://github.com/mhinz/vim-startify) | The dashboard and the session store behind [session_manager](/docs/neovim/custom/session-manager) |
-| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) + [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Fuzzy finding, alongside `mini.pick` |
-| [nerdtree](https://github.com/preservim/nerdtree) | File tree, on `<leader>n`. `mini.files` is the default explorer; this is the second opinion |
-| [goyo.vim](https://github.com/junegunn/goyo.vim) + [limelight.vim](https://github.com/junegunn/limelight.vim) | Distraction-free writing and paragraph dimming |
-| [true-zen.nvim](https://github.com/pocco81/true-zen.nvim) | A third focus mode; only `TZNarrow` is bound, on `<leader>v` |
-| [focus.nvim](https://github.com/nvim-focus/focus.nvim) | Auto-resizes splits so the focused one is largest |
-| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) | Server definitions only — never `setup()`-ed |
-| [lazydev.nvim](https://github.com/folke/lazydev.nvim) | Neovim API types for lua_ls, on demand |
-| [copilot.vim](https://github.com/github/copilot.vim) | Inline suggestions |
-| [vim-wakatime](https://github.com/wakatime/vim-wakatime) | Time tracking |
-| [vague.nvim](https://github.com/vague2k/vague.nvim), [vscode.nvim](https://github.com/Mofiqul/vscode.nvim) | Two extra colour schemes, beyond the seven in [`colors/`](/docs/neovim/color-themes) |
+| Plugin                                                                                                                        | Role                                                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim)                                                                         | The backbone — 23 modules, listed below                                                           |
+| [leap.nvim](https://codeberg.org/andyg/leap.nvim)                                                                             | Two-character motion, bound to `s`, `S`, `gs`, `gS`                                               |
+| [vim-startify](https://github.com/mhinz/vim-startify)                                                                         | The dashboard and the session store behind [session_manager](/docs/neovim/custom/session-manager) |
+| [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) + [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) | Fuzzy finding, alongside `mini.pick`                                                              |
+| [nerdtree](https://github.com/preservim/nerdtree)                                                                             | File tree, on `<leader>n`. `mini.files` is the default explorer; this is the second opinion       |
+| [goyo.vim](https://github.com/junegunn/goyo.vim) + [limelight.vim](https://github.com/junegunn/limelight.vim)                 | Distraction-free writing and paragraph dimming                                                    |
+| [true-zen.nvim](https://github.com/pocco81/true-zen.nvim)                                                                     | A third focus mode; only `TZNarrow` is bound, on `<leader>v`                                      |
+| [focus.nvim](https://github.com/nvim-focus/focus.nvim)                                                                        | Auto-resizes splits so the focused one is largest                                                 |
+| [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)                                                                    | Server definitions only — never `setup()`-ed                                                      |
+| [lazydev.nvim](https://github.com/folke/lazydev.nvim)                                                                         | Neovim API types for lua_ls, on demand                                                            |
+| [copilot.vim](https://github.com/github/copilot.vim)                                                                          | Inline suggestions                                                                                |
+| [vim-wakatime](https://github.com/wakatime/vim-wakatime)                                                                      | Time tracking                                                                                     |
+| [vague.nvim](https://github.com/vague2k/vague.nvim), [vscode.nvim](https://github.com/Mofiqul/vscode.nvim)                    | Two extra colour schemes, beyond the seven in [`colors/`](/docs/neovim/color-themes)              |
 
 Three of these — NERDTree, Goyo and true-zen — overlap with mini modules or
 with each other. That is deliberate: they are kept because their commands are
@@ -124,13 +124,13 @@ in muscle memory, and `CmdUndefined` means an unused one costs nothing.
 Five modules run at startup, because each affects what the first screen looks
 like:
 
-| Module | Note |
-|---|---|
-| `mini.notify` | Set up first, and `vim.notify` is pointed at it right away. With [`'cmdheight' = 0`](/docs/neovim/options#cmdheight) there is no command line to print into, so every `vim.notify` in this configuration depends on this line |
-| `mini.icons` | Filetype icons, used by `mini.files` and the statusline |
-| `mini.misc.setup_restore_cursor()` | Restores the cursor to its last position when reopening a file |
-| `mini.basics` | `basic` and `extra_ui` options, `\` as the option-toggle prefix, window mappings, and relative numbers in Visual mode |
-| `mini.statusline` | The one global statusline. `mini.tabline` is commented out directly below it |
+| Module                             | Note                                                                                                                                                                                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mini.notify`                      | Set up first, and `vim.notify` is pointed at it right away. With [`'cmdheight' = 0`](/docs/neovim/options#cmdheight) there is no command line to print into, so every `vim.notify` in this configuration depends on this line |
+| `mini.icons`                       | Filetype icons, used by `mini.files` and the statusline                                                                                                                                                                       |
+| `mini.misc.setup_restore_cursor()` | Restores the cursor to its last position when reopening a file                                                                                                                                                                |
+| `mini.basics`                      | `basic` and `extra_ui` options, `\` as the option-toggle prefix, window mappings, and relative numbers in Visual mode                                                                                                         |
+| `mini.statusline`                  | The one global statusline. `mini.tabline` is commented out directly below it                                                                                                                                                  |
 
 ### Loaded on `VimEnter`
 
@@ -138,31 +138,31 @@ The other eighteen are wrapped in `setup_deferred_modules()` and called from a
 `VimEnter` autocommand inside a `vim.schedule`, so none of them delays the
 first frame.
 
-| Module | What it does here |
-|---|---|
-| `mini.align` | Align text around a separator |
-| `mini.move` | Move lines and selections with `<M-hjkl>` |
-| `mini.extra` | Extra pickers, including the colour-scheme picker on `<leader>p` |
-| `mini.misc` | Its general helpers |
-| `mini.bracketed` | `[`/`]` motions over buffers, comments, diagnostics, indent … |
-| `mini.bufremove` | Delete a buffer without wrecking the window layout |
-| `mini.diff` | Git diff signs, styled `+` / `~` / `-` |
-| `mini.visits` | Tracks which files you actually return to |
-| `mini.map` | Minimap |
-| `mini.git` | Git integration |
-| `mini.comment` | `gcc`, `gc{motion}` |
-| `mini.pick` | The main picker; `<C-CR>` opens in a vertical split |
-| `mini.trailspace` | Highlights trailing whitespace |
+| Module            | What it does here                                                                      |
+| ----------------- | -------------------------------------------------------------------------------------- |
+| `mini.align`      | Align text around a separator                                                          |
+| `mini.move`       | Move lines and selections with `<M-hjkl>`                                              |
+| `mini.extra`      | Extra pickers, including the colour-scheme picker on `<leader>p`                       |
+| `mini.misc`       | Its general helpers                                                                    |
+| `mini.bracketed`  | `[`/`]` motions over buffers, comments, diagnostics, indent …                          |
+| `mini.bufremove`  | Delete a buffer without wrecking the window layout                                     |
+| `mini.diff`       | Git diff signs, styled `+` / `~` / `-`                                                 |
+| `mini.visits`     | Tracks which files you actually return to                                              |
+| `mini.map`        | Minimap                                                                                |
+| `mini.git`        | Git integration                                                                        |
+| `mini.comment`    | `gcc`, `gc{motion}`                                                                    |
+| `mini.pick`       | The main picker; `<C-CR>` opens in a vertical split                                    |
+| `mini.trailspace` | Highlights trailing whitespace                                                         |
 | `mini.cursorword` | Highlights other occurrences of the word under the cursor, on the `'updatetime'` timer |
-| `mini.ai` | Better `a`/`i` text objects, scanning 500 lines |
-| `mini.jump` | Enhanced `f`/`t` — **remapped**, see below |
-| `mini.pairs` | Auto-pairs, with `"` and `'` disabled |
-| `mini.clue` | The which-key popup |
-| `mini.snippets` | Snippet expansion via `gen_loader.from_lang()` |
-| `mini.hipatterns` | `FIXME` / `HACK` / `TODO` / `NOTE` highlighting, plus live hex colour swatches |
-| `mini.surround` | Surround — **remapped to an `x` prefix**, see below |
-| `mini.files` | The default file explorer |
-| `mini.jump2d` | Jump anywhere on screen — **bound to `v`**, see below |
+| `mini.ai`         | Better `a`/`i` text objects, scanning 500 lines                                        |
+| `mini.jump`       | Enhanced `f`/`t` — **remapped**, see below                                             |
+| `mini.pairs`      | Auto-pairs, with `"` and `'` disabled                                                  |
+| `mini.clue`       | The which-key popup                                                                    |
+| `mini.snippets`   | Snippet expansion via `gen_loader.from_lang()`                                         |
+| `mini.hipatterns` | `FIXME` / `HACK` / `TODO` / `NOTE` highlighting, plus live hex colour swatches         |
+| `mini.surround`   | Surround — **remapped to an `x` prefix**, see below                                    |
+| `mini.files`      | The default file explorer                                                              |
+| `mini.jump2d`     | Jump anywhere on screen — **bound to `v`**, see below                                  |
 
 `mini.doc`, `mini.fuzzy` and `mini.test` are left commented out at the bottom
 with a note that they are plugin-authoring tools.
@@ -175,12 +175,12 @@ see the shape of it: the home row is repurposed for motion, and what was there
 moves to a shifted key in
 [`after/plugin/keymaps.lua`](/docs/neovim/keymaps).
 
-| Module | Binding | What it displaces | Where that went |
-|---|---|---|---|
-| `mini.jump` | `l` forward, `m` backward, `t`/`T` till | `l` (right), `m` (set mark) | `L` moves right; `<leader>s` sets mark `a` |
-| `mini.jump2d` | `v` starts jumping | `v` (charwise Visual) | `A` enters charwise Visual, `a` enters linewise |
-| `mini.surround` | `xa` `xd` `xf` `xF` `xh` `xr` | the default `s` prefix | `s` is leap |
-| `mini.move` | `<M-hjkl>` | — | see the conflict note below |
+| Module          | Binding                                 | What it displaces           | Where that went                                 |
+| --------------- | --------------------------------------- | --------------------------- | ----------------------------------------------- |
+| `mini.jump`     | `l` forward, `m` backward, `t`/`T` till | `l` (right), `m` (set mark) | `L` moves right; `<leader>s` sets mark `a`      |
+| `mini.jump2d`   | `v` starts jumping                      | `v` (charwise Visual)       | `A` enters charwise Visual, `a` enters linewise |
+| `mini.surround` | `xa` `xd` `xf` `xF` `xh` `xr`           | the default `s` prefix      | `s` is leap                                     |
+| `mini.move`     | `<M-hjkl>`                              | —                           | see the conflict note below                     |
 
 :::warning[`x` is overloaded]
 `after/plugin/keymaps.lua` maps `x` on its own to `@q` (replay the `q` macro),
@@ -209,7 +209,7 @@ The one module with real configuration:
 
 - `use_as_default_explorer = true` — it replaces netrw.
 - Preview on, 30 columns for the focused pane and 50 for the preview.
-- `go_in` is `L` and `go_in_plus` is `l`, so `l` enters a directory *and*
+- `go_in` is `L` and `go_in_plus` is `l`, so `l` enters a directory _and_
   closes the explorer on a file.
 - A filter hides `node_modules`, `.git`, `.svn`, `.hg`, `__pycache__`, `dist`,
   `build` and `.next`.
@@ -277,17 +277,17 @@ binaries.
 Both are bound, to different keys, and the split is roughly "capital letter for
 Telescope, lower case for mini.pick":
 
-| Key | Picker |
-|---|---|
-| `<leader>X`, `/` | Telescope `find_files` |
-| `<leader>y` | Telescope `live_grep` |
-| `<leader>B` | Telescope `buffers` |
-| `<leader>C` | Telescope `help_tags` |
-| `<leader>D` | Telescope `colorscheme` |
-| `<leader>E`, `<leader>/` | `MiniPick.builtin.files` |
-| `<leader>e` | `MiniPick.builtin.grep` |
-| `<leader>L` | `MiniPick.builtin.grep_live` |
-| `<leader>U` | `MiniPick.builtin.buffers` |
-| `<leader>H` | `MiniPick.builtin.help` |
-| `<leader>G` | `MiniPick.builtin.cli` |
-| `<leader>p` | `MiniExtra.pickers.colorschemes` |
+| Key                      | Picker                           |
+| ------------------------ | -------------------------------- |
+| `<leader>X`, `/`         | Telescope `find_files`           |
+| `<leader>y`              | Telescope `live_grep`            |
+| `<leader>B`              | Telescope `buffers`              |
+| `<leader>C`              | Telescope `help_tags`            |
+| `<leader>D`              | Telescope `colorscheme`          |
+| `<leader>E`, `<leader>/` | `MiniPick.builtin.files`         |
+| `<leader>e`              | `MiniPick.builtin.grep`          |
+| `<leader>L`              | `MiniPick.builtin.grep_live`     |
+| `<leader>U`              | `MiniPick.builtin.buffers`       |
+| `<leader>H`              | `MiniPick.builtin.help`          |
+| `<leader>G`              | `MiniPick.builtin.cli`           |
+| `<leader>p`              | `MiniExtra.pickers.colorschemes` |

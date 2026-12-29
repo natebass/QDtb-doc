@@ -230,11 +230,9 @@ export function sameToken(a: string, b: string): boolean {
 /** One character to a key plus whether Shift is part of it. */
 function fromChar(char: string): Chord | null {
   if (/^[a-z]$/.test(char)) return { ...NO_MODIFIERS, key: char };
-  if (/^[A-Z]$/.test(char))
-    return { ...NO_MODIFIERS, shift: true, key: char.toLowerCase() };
+  if (/^[A-Z]$/.test(char)) return { ...NO_MODIFIERS, shift: true, key: char.toLowerCase() };
   if (/^[0-9]$/.test(char)) return { ...NO_MODIFIERS, key: char };
-  if (char in SHIFTED)
-    return { ...NO_MODIFIERS, shift: true, key: SHIFTED[char] };
+  if (char in SHIFTED) return { ...NO_MODIFIERS, shift: true, key: SHIFTED[char] };
   if (char in UNSHIFTED) return { ...NO_MODIFIERS, key: UNSHIFTED[char] };
   return null;
 }
@@ -292,11 +290,9 @@ export function toNotation(key: KeyDef, mods: Modifiers): string {
       ? "<leader>"
       : (NOTATION[key.id] ?? (mods.shift ? (key.shifted ?? key.label) : key.label));
 
-  const prefixes = [
-    mods.ctrl ? "C" : "",
-    mods.alt ? "A" : "",
-    mods.meta ? "D" : "",
-  ].filter(Boolean);
+  const prefixes = [mods.ctrl ? "C" : "", mods.alt ? "A" : "", mods.meta ? "D" : ""].filter(
+    Boolean,
+  );
 
   // A shifted character already says Shift in its own legend.
   const needsShiftFlag = mods.shift && base.startsWith("<");

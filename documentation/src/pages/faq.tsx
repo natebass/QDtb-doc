@@ -7,11 +7,7 @@ import styles from "./faq.module.css";
 const faqs = [
   {
     question: "What is QDtb?",
-    answer: (
-      <>
-        This is my opinionated configuration for Neovim, PowerShell, and fish.
-      </>
-    ),
+    answer: <>This is my opinionated configuration for Neovim, PowerShell, and fish.</>,
     slug: "what-is-qdtb",
   },
   {
@@ -24,11 +20,10 @@ const faqs = [
     answer: (
       <>
         <b>
-          Not really, and I caution against blindly installing code that has
-          shell access like this.
+          Not really, and I caution against blindly installing code that has shell access like this.
         </b>{" "}
-        When Neovim plugins and PowerShell modules are ready for the public they
-        will be published as separate repositories to GitHub.
+        When Neovim plugins and PowerShell modules are ready for the public they will be published
+        as separate repositories to GitHub.
       </>
     ),
     slug: "public-use",
@@ -37,9 +32,8 @@ const faqs = [
     question: "How is the Lua documentation generated?",
     answer: (
       <>
-        LDoc annotations are parsed with a local Docusaurus plugin called
-        nvim-docusaurus. This is a custom hack and is not useful outside of this
-        repository.
+        LDoc annotations are parsed with a local Docusaurus plugin called nvim-docusaurus. This is a
+        custom hack and is not useful outside of this repository.
       </>
     ),
     slug: "generated-documentation",
@@ -48,9 +42,8 @@ const faqs = [
     question: "Can I contribute?",
     answer: (
       <>
-        Since this is a personal configuration, contributions are generally not
-        expected. However, you are welcome to fork the project and adapt it to
-        your own needs!
+        Since this is a personal configuration, contributions are generally not expected. However,
+        you are welcome to fork the project and adapt it to your own needs!
       </>
     ),
     slug: "can-i-contribute",
@@ -59,16 +52,14 @@ const faqs = [
     question: "Privacy",
     answer: (
       <ul>
-        <li>
-          It installs WakaTime. See https://wakatime.com/legal/privacy-policy.
-        </li>
+        <li>It installs WakaTime. See https://wakatime.com/legal/privacy-policy.</li>
         <li>
           It installs GitHub Copilot for Vim and Neovim. See
           https://learn.microsoft.com/en-us/microsoft-365/copilot/microsoft-365-copilot-privacy.
         </li>
         <li>
-          Other plugins do not track users or collect data. But I can only speak
-          for mine, see the <Link to="/privacy">QDtb privacy policy</Link>.
+          Other plugins do not track users or collect data. But I can only speak for mine, see the{" "}
+          <Link to="/privacy">QDtb privacy policy</Link>.
         </li>
       </ul>
     ),
@@ -78,8 +69,8 @@ const faqs = [
     question: "Security",
     answer: (
       <>
-        If you notice a security concern, I would appreciate it if you emailed
-        me at nate.bass@outlook.com.
+        If you notice a security concern, I would appreciate it if you emailed me at
+        nate.bass@outlook.com.
       </>
     ),
     slug: "security",

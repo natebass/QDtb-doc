@@ -10,13 +10,13 @@ sidebar_position: 20
 Five files under
 [`lua/plugins/session_manager/`](/docs/reference/lua/plugins/session_manager):
 
-| File | Job |
-|---|---|
-| `init.lua` | Returns `session_manager.lua` — one line |
+| File                  | Job                                                                |
+| --------------------- | ------------------------------------------------------------------ |
+| `init.lua`            | Returns `session_manager.lua` — one line                           |
 | `session_manager.lua` | Configures vim-startify: dashboard, lists, bookmarks, highlighting |
-| `sessions.lua` | Every session action, and the `mini.pick` front end |
-| `bible_verse.lua` | Random verse for the dashboard header |
-| `algorithm_quote.lua` | Random quote for the dashboard footer |
+| `sessions.lua`        | Every session action, and the `mini.pick` front end                |
+| `bible_verse.lua`     | Random verse for the dashboard header                              |
+| `algorithm_quote.lua` | Random quote for the dashboard footer                              |
 
 The split is deliberate: `session_manager.lua` is declarative configuration of
 someone else's plugin, and `sessions.lua` is the code that makes it usable.
@@ -53,14 +53,14 @@ Startify is loaded on demand. `plugin/packages.lua` maps its six commands to a
 
 ### Custom commands
 
-| Key | Command |
-|---|---|
-| `u` | `lua vim.pack.update()` |
-| `p` | `lua vim.print(vim.pack.get())` |
+| Key | Command                           |
+| --- | --------------------------------- |
+| `u` | `lua vim.pack.update()`           |
+| `p` | `lua vim.print(vim.pack.get())`   |
 | `e` | Edit the Neovim config `init.lua` |
-| `s` | `restart` |
-| `g` | `Git status` |
-| `f` | `Telescope find_files` |
+| `s` | `restart`                         |
+| `g` | `Git status`                      |
+| `f` | `Telescope find_files`            |
 
 ### The git lists
 
@@ -114,25 +114,25 @@ buffer and installs the dashboard keymaps.
 
 All in `sessions.lua`, all exported.
 
-| Function | What it does |
-|---|---|
-| `M.dir()` | The session directory, read from `vim.g` |
-| `M.path(name)` | Full path of a session file |
-| `M.ensure_dir()` | Creates the directory when missing |
-| `M.list()` | Session names, newest first, `__LAST__` excluded |
-| `M.cwd_name()` | Session name for the working directory — its basename |
-| `M.save_cwd()` | `:SSave!` under that name, no prompt |
-| `M.save_as()` | Startify's own prompt, which completes existing names |
-| `M.load(name)` | `:SLoad`, or the picker when `name` is `nil` |
-| `M.load_last()` | `:SLoad!` — whichever session was used last |
-| `M.close()` | `:SClose` — save, drop the buffers, back to the dashboard |
-| `M.delete(name, opts)` | Delete the file, with an optional confirmation |
-| `M.rename(old, new)` | Rename the file, prompting when `new` is `nil` |
-| `M.pick()` | The `mini.pick` front end |
-| `M.close_side_panels()` | Closes NERDTree and Goyo before a save |
-| `M.entry_under_cursor()` | The session under the cursor in the dashboard |
-| `M.map_dashboard(buf)` | Dashboard keymaps |
-| `M.map_leader()` | The `<Leader>M` group |
+| Function                 | What it does                                              |
+| ------------------------ | --------------------------------------------------------- |
+| `M.dir()`                | The session directory, read from `vim.g`                  |
+| `M.path(name)`           | Full path of a session file                               |
+| `M.ensure_dir()`         | Creates the directory when missing                        |
+| `M.list()`               | Session names, newest first, `__LAST__` excluded          |
+| `M.cwd_name()`           | Session name for the working directory — its basename     |
+| `M.save_cwd()`           | `:SSave!` under that name, no prompt                      |
+| `M.save_as()`            | Startify's own prompt, which completes existing names     |
+| `M.load(name)`           | `:SLoad`, or the picker when `name` is `nil`              |
+| `M.load_last()`          | `:SLoad!` — whichever session was used last               |
+| `M.close()`              | `:SClose` — save, drop the buffers, back to the dashboard |
+| `M.delete(name, opts)`   | Delete the file, with an optional confirmation            |
+| `M.rename(old, new)`     | Rename the file, prompting when `new` is `nil`            |
+| `M.pick()`               | The `mini.pick` front end                                 |
+| `M.close_side_panels()`  | Closes NERDTree and Goyo before a save                    |
+| `M.entry_under_cursor()` | The session under the cursor in the dashboard             |
+| `M.map_dashboard(buf)`   | Dashboard keymaps                                         |
+| `M.map_leader()`         | The `<Leader>M` group                                     |
 
 ### Details worth knowing
 
@@ -184,11 +184,11 @@ Two constraints shaped it:
 mappings: `mini.pick` can act on the item under the cursor without tearing the
 list down.
 
-| Key | Action |
-|---|---|
-| `<CR>` | Load the session |
+| Key     | Action                                   |
+| ------- | ---------------------------------------- |
+| `<CR>`  | Load the session                         |
 | `<C-d>` | Delete it, and refresh the list in place |
-| `<C-r>` | Rename it |
+| `<C-r>` | Rename it                                |
 
 **Loading is deferred.** `choose` wraps `M.load(item)` in `vim.schedule`,
 because loading a session wipes every buffer and rebuilds the window layout —
@@ -205,12 +205,12 @@ line — and reopens it afterwards with a refreshed list.
 
 `M.map_dashboard(buf)` runs from the `FileType startify` autocommand:
 
-| Key | Action |
-|---|---|
+| Key            | Action                              |
+| -------------- | ----------------------------------- |
 | `D` or `<C-d>` | Delete the session under the cursor |
-| `<C-r>` | Rename it |
+| `<C-r>`        | Rename it                           |
 
-`d` and `r` are deliberately *not* used: they are bookmark index keys in this
+`d` and `r` are deliberately _not_ used: they are bookmark index keys in this
 configuration, and Startify binds index keys last, just before setting the
 filetype, so a `FileType startify` mapping would silently win over them.
 
@@ -225,14 +225,14 @@ lives outside the session directory.
 The prefix is `<Leader>M`, defined once as `M.prefix` and labelled `+Session`
 in `mini.clue`.
 
-| Key | Action |
-|---|---|
-| `<Leader>Ms` | Save a session for this directory |
+| Key          | Action                                        |
+| ------------ | --------------------------------------------- |
+| `<Leader>Ms` | Save a session for this directory             |
 | `<Leader>MS` | Save as… (Startify's prompt, with completion) |
-| `<Leader>Mf` | Find a session — the picker |
-| `<Leader>Ml` | Load the last session |
-| `<Leader>Mq` | Close the session |
-| `<Leader>Md` | Delete a session (`:SDelete`, which prompts) |
+| `<Leader>Mf` | Find a session — the picker                   |
+| `<Leader>Ml` | Load the last session                         |
+| `<Leader>Mq` | Close the session                             |
+| `<Leader>Md` | Delete a session (`:SDelete`, which prompts)  |
 
 `M.map_leader()` is called from `after/plugin/keymaps.lua` so the whole group,
 and the prefix it hangs off, live in one place.

@@ -10,11 +10,11 @@ sidebar_position: 5
 Three files used to sit at the root of `QDtb/` that were not editor
 configuration:
 
-| File | Lines | What it was |
-|---|---|---|
-| `config.ld` | 6 | LDoc's project configuration |
-| `dump.lua` | 1031 | A saved LDoc parse, as a Lua table |
-| `dkjson.lua` | 773 | David Kolf's JSON module, vendored |
+| File         | Lines | What it was                        |
+| ------------ | ----- | ---------------------------------- |
+| `config.ld`  | 6     | LDoc's project configuration       |
+| `dump.lua`   | 1031  | A saved LDoc parse, as a Lua table |
+| `dkjson.lua` | 773   | David Kolf's JSON module, vendored |
 
 They were the remains of an LDoc-based documentation pipeline that
 [nvim-docusaurus](/docs/docusaurus/nvim-docusaurus) replaced, and they have

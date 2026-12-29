@@ -74,12 +74,12 @@ set -gx VISUAL emacsclient -c -a emacs
 set -g fish_greeting ""
 ```
 
-| Variable | Value | Effect |
-|---|---|---|
-| `ALTERNATE_EDITOR` | *empty string* | An **empty** value tells `emacsclient` to start an Emacs daemon when there is not one already, instead of failing. Unsetting it and setting it to `""` are different things. |
-| `EDITOR` | `emacsclient -t` | `-t` is a terminal frame: git, `crontab -e` and anything else that blocks gets an editor in the same terminal |
-| `VISUAL` | `emacsclient -c -a emacs` | `-c` is a new GUI frame; `-a emacs` falls back to plain Emacs if the daemon cannot be reached |
-| `fish_greeting` | *empty* | Suppresses the "Welcome to fish" banner |
+| Variable           | Value                     | Effect                                                                                                                                                                       |
+| ------------------ | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ALTERNATE_EDITOR` | _empty string_            | An **empty** value tells `emacsclient` to start an Emacs daemon when there is not one already, instead of failing. Unsetting it and setting it to `""` are different things. |
+| `EDITOR`           | `emacsclient -t`          | `-t` is a terminal frame: git, `crontab -e` and anything else that blocks gets an editor in the same terminal                                                                |
+| `VISUAL`           | `emacsclient -c -a emacs` | `-c` is a new GUI frame; `-a emacs` falls back to plain Emacs if the daemon cannot be reached                                                                                |
+| `fish_greeting`    | _empty_                   | Suppresses the "Welcome to fish" banner                                                                                                                                      |
 
 :::note[Neovim is not the editor here]
 `$EDITOR` points at Emacs, not at Neovim, even though this repository is
@@ -140,18 +140,18 @@ Homebrew — put on `$PATH` by `00-brew.fish` — is found.
 
 Five abbreviations drive zoxide directly:
 
-| Abbreviation | Expands to |
-|---|---|
-| `B` | `zoxide query -i` — interactive query |
-| `L` | `zoxide query` — print the best match |
-| `o` | `zoxide add` — add a directory by hand |
-| `O` | `zoxide remove` |
+| Abbreviation | Expands to                             |
+| ------------ | -------------------------------------- |
+| `B`          | `zoxide query -i` — interactive query  |
+| `L`          | `zoxide query` — print the best match  |
+| `o`          | `zoxide add` — add a directory by hand |
+| `O`          | `zoxide remove`                        |
 
 ## `config.fish`
 
 An ASCII fish, in a comment block. Nothing executable.
 
-That is not an oversight. `config.fish` runs *after* `conf.d/`, which makes it
+That is not an oversight. `config.fish` runs _after_ `conf.d/`, which makes it
 the wrong place for anything another file might depend on, and it cannot be
 reordered without editing it. Everything real lives in `conf.d/`, where the
 filename is the ordering.

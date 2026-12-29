@@ -5,17 +5,8 @@ import { styleText } from "node:util";
 
 import type { LuaModule, PluginOptions } from "./types.js";
 import { parseHeader, parseFunctions } from "./parsers.js";
-import {
-  collectDirs,
-  findLuaFiles,
-  inferModuleName,
-  toDocPath,
-} from "./files.js";
-import {
-  renderCategory,
-  renderIndexPage,
-  renderModulePage,
-} from "./markdown.js";
+import { collectDirs, findLuaFiles, inferModuleName, toDocPath } from "./files.js";
+import { renderCategory, renderIndexPage, renderModulePage } from "./markdown.js";
 
 const DEFAULT_OUTPUT_DIR = "reference";
 const DEFAULT_SOURCE_BASE_URL = "https://github.com/natebass/QDtb/blob/master";
@@ -65,9 +56,7 @@ export default function nvimDocusaurusPlugin(
      * fail with "No docs found in ...".
      */
     async loadContent() {
-      console.log(
-        `\n🔌 ${paint("bold", "nvim-docusaurus")}: reading ${QDtbPath}`,
-      );
+      console.log(`\n🔌 ${paint("bold", "nvim-docusaurus")}: reading ${QDtbPath}`);
 
       // `force` already swallows ENOENT, so there is no need to stat first.
       fs.rmSync(outputBase, { recursive: true, force: true });
@@ -98,31 +87,19 @@ export default function nvimDocusaurusPlugin(
       for (const dir of collectDirs(modules.map((mod) => mod.docPath))) {
         const dirPath = path.join(outputBase, ...dir.dirPath.split("/"));
         fs.mkdirSync(dirPath, { recursive: true });
-        fs.writeFileSync(
-          path.join(dirPath, "_category_.json"),
-          renderCategory(dir),
-        );
+        fs.writeFileSync(path.join(dirPath, "_category_.json"), renderCategory(dir));
       }
 
       for (const mod of modules) {
-        const outFile = path.join(
-          outputBase,
-          `${mod.docPath.split("/").join(path.sep)}.md`,
-        );
+        const outFile = path.join(outputBase, `${mod.docPath.split("/").join(path.sep)}.md`);
         fs.mkdirSync(path.dirname(outFile), { recursive: true });
         fs.writeFileSync(outFile, renderModulePage(mod, sourceBaseUrl));
       }
 
-      fs.writeFileSync(
-        path.join(outputBase, "index.md"),
-        renderIndexPage(modules, outputDir),
-      );
+      fs.writeFileSync(path.join(outputBase, "index.md"), renderIndexPage(modules, outputDir));
 
       const documented = modules.filter((mod) => mod.documented).length;
-      const functions = modules.reduce(
-        (total, mod) => total + mod.functions.length,
-        0,
-      );
+      const functions = modules.reduce((total, mod) => total + mod.functions.length, 0);
       console.log(
         paint(
           "green",
@@ -132,9 +109,7 @@ export default function nvimDocusaurusPlugin(
       );
       if (documented < modules.length) {
         for (const mod of modules.filter((m) => !m.documented)) {
-          console.log(
-            `   ${paint("yellow", "no header")}: ${mod.relativePath}`,
-          );
+          console.log(`   ${paint("yellow", "no header")}: ${mod.relativePath}`);
         }
         console.log("");
       }

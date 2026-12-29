@@ -74,12 +74,12 @@ AfterAll {
 Creates `"$TEMP/pester-<label>-<8 hex chars>"` and then redirects four things
 at it:
 
-| Variable | Why |
-|---|---|
-| `HOME` | Anything resolving a path under the home directory writes here |
-| `USERPROFILE` | The same, on Windows |
-| `XDG_CONFIG_HOME` | `<sandbox>/home/.config` |
-| `XDG_DATA_HOME` | `<sandbox>/home/.local/share` |
+| Variable          | Why                                                            |
+| ----------------- | -------------------------------------------------------------- |
+| `HOME`            | Anything resolving a path under the home directory writes here |
+| `USERPROFILE`     | The same, on Windows                                           |
+| `XDG_CONFIG_HOME` | `<sandbox>/home/.config`                                       |
+| `XDG_DATA_HOME`   | `<sandbox>/home/.local/share`                                  |
 
 Then `Push-Location` into the sandbox, so anything written relative to the
 current directory lands there too. The original values are kept on the

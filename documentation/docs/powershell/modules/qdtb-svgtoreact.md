@@ -22,26 +22,26 @@ Convert-FolderSvgToReact -path ./icons
 Given `arrow-left.svg`, it writes `icon/ArrowLeft.tsx`:
 
 ```tsx
-import React from 'react';
+import React from "react";
 
 interface ArrowLeftProps {
-    width?: number;
-    height?: number;
-    className?: string;
-    props?: React.SVGProps<SVGSVGElement>;
+  width?: number;
+  height?: number;
+  className?: string;
+  props?: React.SVGProps<SVGSVGElement>;
 }
 
 export const ArrowLeft: React.FC<ArrowLeftProps> = ({
-    width = 24,
-    height = 24,
-    className = '',
-    ...props
+  width = 24,
+  height = 24,
+  className = "",
+  ...props
 }) => {
-    return (
-        <svg width={width} height={height} className={className} viewBox="0 0 24 24" {...props}>
-            …
-        </svg>
-    );
+  return (
+    <svg width={width} height={height} className={className} viewBox="0 0 24 24" {...props}>
+      …
+    </svg>
+  );
 };
 ```
 
@@ -57,23 +57,23 @@ Three decisions are baked into that template:
 
 ## Exported functions
 
-| Function | What it does |
-|---|---|
-| `Convert-FolderSvgToReact` | The one you call. Walks a folder, writes a component per file, and an `index.ts` |
-| `Convert-ComponentContent` | Builds one component's source from SVG content and a name |
-| `Convert-SvgAttributesReact` | Rewrites SVG attribute names into their React spellings |
+| Function                     | What it does                                                                     |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `Convert-FolderSvgToReact`   | The one you call. Walks a folder, writes a component per file, and an `index.ts` |
+| `Convert-ComponentContent`   | Builds one component's source from SVG content and a name                        |
+| `Convert-SvgAttributesReact` | Rewrites SVG attribute names into their React spellings                          |
 
 `Convert-SvgAttributesReact` handles the six that JSX will not accept
 hyphenated:
 
-| SVG | React |
-|---|---|
-| `stroke-linecap` | `strokeLinecap` |
+| SVG               | React            |
+| ----------------- | ---------------- |
+| `stroke-linecap`  | `strokeLinecap`  |
 | `stroke-linejoin` | `strokeLinejoin` |
-| `stroke-width` | `strokeWidth` |
-| `fill-rule` | `fillRule` |
-| `clip-rule` | `clipRule` |
-| `clip-path` | `clipPath` |
+| `stroke-width`    | `strokeWidth`    |
+| `fill-rule`       | `fillRule`       |
+| `clip-rule`       | `clipRule`       |
+| `clip-path`       | `clipPath`       |
 
 ## Layout
 
