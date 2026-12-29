@@ -67,7 +67,10 @@ export default function nvimDocusaurusPlugin(
 
       for (const filePath of luaFiles) {
         const source = fs.readFileSync(filePath, "utf-8");
-        const relativePath = path.relative(QDtbPath, filePath);
+        // POSIX separators everywhere: on Windows a raw `lua\config\unix.lua`
+        // reaches the frontmatter, where `\u` is an invalid escape that fails
+        // the build.
+        const relativePath = path.relative(QDtbPath, filePath).split(path.sep).join("/");
         const header = parseHeader(source);
 
         modules.push({
